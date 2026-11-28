@@ -1792,6 +1792,7 @@
         evaluate: evaluate,
         skipActiveTask: skipActiveTask,
         skipSubStep: skipSubStep,
+        getSkippedSubSteps: function () { return skippedSubSteps; },
         formatDuration: formatDuration,
         formatDurationToken: formatDurationToken,
         compareStudents: compareStudents,

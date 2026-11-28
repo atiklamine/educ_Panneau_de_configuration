@@ -1273,16 +1273,30 @@
             var isDone = !!tk.completed;
             var isSkip = !!tk.skipped;
             var isPart = (!isDone && !isSkip && (Number(tk.earnedPoints) > 0));
+            var hasSubStepsSkipped = !!(tk.skippedStepsCount && tk.skippedStepsCount > 0);
+            var skippedSubList = (tk.subSteps || []).filter(function (s) { return s.skipped; });
 
             var badgeCls = isDone ? 'is-done' : (isPart ? 'is-partial' : (isSkip ? 'is-skipped' : 'is-fail'));
             var badgeIcon = isDone
                 ? (global.Win11Icons ? global.Win11Icons.get('check', 11) : '✓')
                 : (isPart
-                    ? (global.Win11Icons ? global.Win11Icons.get('circleHalf', 11) : '')
+                    ? (hasSubStepsSkipped
+                        ? (global.Win11Icons ? global.Win11Icons.get('skip', 11) : '>>')
+                        : (global.Win11Icons ? global.Win11Icons.get('circleHalf', 11) : ''))
                     : (isSkip
                         ? (global.Win11Icons ? global.Win11Icons.get('skip', 11) : '>>')
                         : (global.Win11Icons ? global.Win11Icons.get('fail', 10) : '✗')));
-            var badgeLabel = isDone ? 'مكتملة' : (isPart ? 'منجزة جزئياً' : (isSkip ? 'تم تخطيها' : 'غير منجزة'));
+            var badgeLabel = isDone
+                ? 'مكتملة'
+                : (isPart
+                    ? (hasSubStepsSkipped ? 'تخطي جزئي' : 'منجزة جزئياً')
+                    : (isSkip
+                        ? (hasSubStepsSkipped ? 'تخطي المراحل' : 'تم تخطيها')
+                        : (hasSubStepsSkipped ? 'تخطي المراحل' : 'غير منجزة')));
+
+            if (hasSubStepsSkipped && isPart) {
+                badgeCls = 'is-sub-skipped';
+            }
 
             var tkMax = Number(tk.maxPoints || tk.coefficient || 1);
             var tkEarned = Number(tk.earnedPoints || 0);
@@ -1295,10 +1309,22 @@
                 badgeIcon = (global.Win11Icons ? global.Win11Icons.get('fail', 10) : '✗');
                 badgeLabel = 'ملغاة أمنياً (تجميد)';
                 reasonTxt = 'ملغاة أمنياً — تم تجميد الجلسة وإلغاء استكمال النسبة المتبقية إثر تعديل الهوية عند (' + freezeProgressPct + '%).';
-            } else if (isDone) {
+            } else if (isDone && !hasSubStepsSkipped) {
                 reasonTxt = 'تم إنجاز كافة خطوات المهمة بنجاح (' + tkMax.toFixed(2) + ' من ' + tkMax.toFixed(2) + ' نقطة).';
+            } else if (hasSubStepsSkipped && tk.doneStepsCount > 0) {
+                var skipNames = skippedSubList.map(function (s) { return s.labelAr; }).join('، ');
+                reasonTxt =
+                    '<div><strong>' + bidi('إنجاز ' + tk.doneStepsCount + ' وتخطي ' + tk.skippedStepsCount + ' من أصل ' + tk.totalStepsCount + ' خطوات جزئية:') + '</strong></div>' +
+                    '<div style="color:#B45309;font-size:10.5px;margin-top:2px;">⚠️ ' + bidi('المراحل المتخطاة بطلب التلميذ:') + ' [' + bidi(skipNames) + '] ' +
+                    '<span style="color:#DC2626;font-weight:700;">(-' + tkDeduct.toFixed(2) + ' ن)</span></div>';
+            } else if (hasSubStepsSkipped && tk.doneStepsCount === 0) {
+                var allSkipNames = skippedSubList.map(function (s) { return s.labelAr; }).join('، ');
+                reasonTxt =
+                    '<div><strong style="color:#B45309;">' + bidi('تم تخطي خطوات المهمة (' + tk.totalStepsCount + ') بطلب من التلميذ:') + '</strong></div>' +
+                    '<div style="color:#78350F;font-size:10.5px;margin-top:2px;">[' + bidi(allSkipNames) + '] ' +
+                    '<span style="color:#DC2626;font-weight:700;">(-' + tkMax.toFixed(2) + ' ن)</span></div>';
             } else if (isSkip) {
-                reasonTxt = 'تم تخطي المهمة بطلب من التلميذ؛ خصم كامل علامة المهمة (-' + tkMax.toFixed(2) + ' نقطة).';
+                reasonTxt = 'تم تخطي كامل المهمة بطلب من التلميذ؛ خصم كامل علامة المهمة (-' + tkMax.toFixed(2) + ' نقطة).';
             } else if (isPart) {
                 var doneSt = (tk.doneStepsCount !== undefined && tk.totalStepsCount) ? ('إنجاز ' + tk.doneStepsCount + ' من ' + tk.totalStepsCount + ' خطوات: ') : '';
                 reasonTxt = doneSt + (tk.deductReasons && tk.deductReasons.length > 0 ? tk.deductReasons.join('؛ ') : 'تم استيفاء جزء من الخطوات وخصم المتبقي.');
@@ -1547,9 +1573,9 @@
         var mistakesList = (global.Win11Assessment && typeof global.Win11Assessment.getMistakes === 'function')
             ? global.Win11Assessment.getMistakes()
             : [];
-        var deductionRowsHtml = '';
-        if (mistakesList && mistakesList.length > 0) {
-            deductionRowsHtml = mistakesList.map(function (m, idx) {
+        var deductionSectionHtml = '';
+        if (pen > 0 && mistakesList && mistakesList.length > 0) {
+            var deductionRowsHtml = mistakesList.map(function (m, idx) {
                 var tStr = m.time ? ('<bdi dir="ltr">[' + esc(m.time) + ']</bdi>') : '-';
                 var tkStr = m.taskTitle ? bidi(m.taskTitle) : '-';
                 var pStr = '-' + Number(m.penalty || 0.25).toFixed(2);
@@ -1566,39 +1592,32 @@
                     '<td colspan="4" style="text-align:left;padding:6px 10px;color:#991B1B;">' + bidi('إجمالي الخصومات الجزائية المباشرة المطروحة من العلامة:') + '</td>' +
                     '<td style="text-align:center;color:#DC2626;font-size:12px;padding:6px 8px;"><bdi dir="ltr">-' + pen.toFixed(2) + '</bdi></td>' +
                 '</tr>';
-        } else {
-            deductionRowsHtml =
-                '<tr>' +
-                    '<td colspan="5" style="text-align:center;padding:8px 12px;background:#F0FDF4;color:#15803D;font-weight:600;font-size:11.5px;">' +
-                        '✔ ' + bidi('لا توجد أي خصومات جزائية — التزام تام بالتعليمات والتسلسل المطلوب (0.00 نقطة خصم).') +
-                    '</td>' +
-                '</tr>';
-        }
 
-        var deductionSectionHtml =
-            '<div class="a4-section-deduction" style="margin:8px 0 10px 0;">' +
-                '<div style="font-size:12px;font-weight:700;color:#991B1B;background:#FEF2F2;border:1px solid #FECACA;border-right:4px solid #DC2626;padding:4px 10px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
-                    '<span>' + bidi('جدول تفصيل طريقة الخصم والخصومات الجزائية المرصودة:') + '</span>' +
-                    '<span style="font-size:10.5px;color:#B91C1C;font-weight:normal;">' + bidi('خصم مباشر من رصيد الـ 20 نقطة') + '</span>' +
-                '</div>' +
-                '<div style="font-size:11px;color:#64748B;margin-bottom:4px;line-height:1.4;">' +
-                    bidi('تُطبق الخصومات الجزائية المباشرة عند ارتكاب مخالفات في تسلسل المهام أو تعديل إعدادات غير مطلوبة أثناء الجلسة، وتُطرح قيمتها مباشرة من النقطة النهائية بعد تطبيق القاعدة الثلاثية.') +
-                '</div>' +
-                '<table style="width:100%;border-collapse:collapse;border:1px solid #CBD5E1;font-size:11px;margin-bottom:8px;">' +
-                    '<thead>' +
-                        '<tr style="background:#F1F5F9;border-bottom:1px solid #CBD5E1;color:#475569;font-weight:700;">' +
-                            '<th style="width:4%;text-align:center;padding:4px 6px;">#</th>' +
-                            '<th style="width:26%;text-align:right;padding:4px 8px;">' + bidi('نوع المخالفة وسبب الخصم') + '</th>' +
-                            '<th style="width:26%;text-align:right;padding:4px 8px;">' + bidi('توقيت وسياق المخالفة') + '</th>' +
-                            '<th style="width:32%;text-align:right;padding:4px 8px;">' + bidi('الإجراء أو الإعداد المرصود') + '</th>' +
-                            '<th style="width:12%;text-align:center;padding:4px 6px;">' + bidi('قيمة الخصم') + '</th>' +
-                        '</tr>' +
-                    '</thead>' +
-                    '<tbody>' +
-                        deductionRowsHtml +
-                    '</tbody>' +
-                '</table>' +
-            '</div>';
+            deductionSectionHtml =
+                '<div class="a4-section-deduction" style="margin:8px 0 10px 0;">' +
+                    '<div style="font-size:12px;font-weight:700;color:#991B1B;background:#FEF2F2;border:1px solid #FECACA;border-right:4px solid #DC2626;padding:4px 10px;border-radius:4px;display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">' +
+                        '<span>' + bidi('جدول تفصيل طريقة الخصم والخصومات الجزائية المرصودة:') + '</span>' +
+                        '<span style="font-size:10.5px;color:#B91C1C;font-weight:normal;">' + bidi('خصم مباشر من رصيد الـ 20 نقطة') + '</span>' +
+                    '</div>' +
+                    '<div style="font-size:11px;color:#64748B;margin-bottom:4px;line-height:1.4;">' +
+                        bidi('تُطبق الخصومات الجزائية المباشرة عند ارتكاب مخالفات في تسلسل المهام أو تعديل إعدادات غير مطلوبة أثناء الجلسة، وتُطرح قيمتها مباشرة من النقطة النهائية بعد تطبيق القاعدة الثلاثية.') +
+                    '</div>' +
+                    '<table style="width:100%;border-collapse:collapse;border:1px solid #CBD5E1;font-size:11px;margin-bottom:8px;">' +
+                        '<thead>' +
+                            '<tr style="background:#F1F5F9;border-bottom:1px solid #CBD5E1;color:#475569;font-weight:700;">' +
+                                '<th style="width:4%;text-align:center;padding:4px 6px;">#</th>' +
+                                '<th style="width:26%;text-align:right;padding:4px 8px;">' + bidi('نوع المخالفة وسبب الخصم') + '</th>' +
+                                '<th style="width:26%;text-align:right;padding:4px 8px;">' + bidi('توقيت وسياق المخالفة') + '</th>' +
+                                '<th style="width:32%;text-align:right;padding:4px 8px;">' + bidi('الإجراء أو الإعداد المرصود') + '</th>' +
+                                '<th style="width:12%;text-align:center;padding:4px 6px;">' + bidi('قيمة الخصم') + '</th>' +
+                            '</tr>' +
+                        '</thead>' +
+                        '<tbody>' +
+                            deductionRowsHtml +
+                        '</tbody>' +
+                    '</table>' +
+                '</div>';
+        }
 
         var calculationExplainerHtml =
             '<div class="a4-calculation-explainer" style="background:#F8FAFC;border:1px solid #CBD5E1;border-right:4px solid #1E3A8A;padding:8px 12px;margin:8px 0;border-radius:4px;font-size:11.5px;color:#334155;line-height:1.5;">' +
@@ -2104,6 +2123,9 @@
 
     function generateReportPdfUint8() {
         try {
+            if (global.Win11Assessment && typeof global.Win11Assessment.evaluate === 'function') {
+                global.Win11Assessment.evaluate();
+            }
             var canvas = document.createElement('canvas');
             canvas.width = 1240;
             canvas.height = 1754;
@@ -2596,20 +2618,26 @@
                 ctx.fillStyle = '#0369A1';
                 ctx.fillText('مهمة عملية', 717, curY + 21);
 
+                var hasSubStepsSkipped = !!(tk.skippedStepsCount && tk.skippedStepsCount > 0);
+                var skippedSubList = (tk.subSteps || []).filter(function (s) { return s.skipped; });
+
                 // Status Badge
                 ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
-                if (isDone) {
+                if (hasSecurityFreeze && (rIdx >= freezeDoneCount || tkEarned === 0)) {
+                    ctx.fillStyle = '#DC2626';
+                    ctx.fillText('ملغاة أمنياً', 615, curY + 21);
+                } else if (isDone && !hasSubStepsSkipped) {
                     ctx.fillStyle = '#15803D';
                     ctx.fillText('مكتملة', 615, curY + 21);
+                } else if (hasSubStepsSkipped && tk.doneStepsCount > 0) {
+                    ctx.fillStyle = '#D97706';
+                    ctx.fillText('تخطي جزئي', 615, curY + 21);
+                } else if (isSkip || (hasSubStepsSkipped && tk.doneStepsCount === 0)) {
+                    ctx.fillStyle = '#64748B';
+                    ctx.fillText(hasSubStepsSkipped ? 'تخطي المراحل' : 'تم تخطيها', 615, curY + 21);
                 } else if (isPart) {
                     ctx.fillStyle = '#B45309';
                     ctx.fillText('منجزة جزئياً', 615, curY + 21);
-                } else if (isSkip) {
-                    ctx.fillStyle = '#64748B';
-                    ctx.fillText('تم تخطيها', 615, curY + 21);
-                } else if (hasSecurityFreeze && (rIdx >= freezeDoneCount || tkEarned === 0)) {
-                    ctx.fillStyle = '#DC2626';
-                    ctx.fillText('ملغاة أمنياً', 615, curY + 21);
                 } else {
                     ctx.fillStyle = '#DC2626';
                     ctx.fillText('غير منجزة', 615, curY + 21);
@@ -2642,15 +2670,25 @@
                 ctx.rect(80, curY, 175, 32);
                 ctx.clip();
                 ctx.textAlign = 'right';
-                ctx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
-                ctx.fillStyle = '#475569';
-                var rNote = isDone
-                    ? 'تم إنجاز كافة خطوات المهمة بنجاح.'
-                    : (isSkip
-                        ? 'تم تخطي المهمة من قبل التلميذ.'
-                        : ((hasSecurityFreeze && (rIdx >= freezeDoneCount || tkEarned === 0))
-                            ? ('ملغاة أمنياً — تجميد الجلسة عند ' + freezeProgressPct + '%.')
-                            : 'لم يتم استيفاء الخطوات العملية.'));
+                ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillStyle = hasSubStepsSkipped ? '#B45309' : '#475569';
+                var rNote = '';
+                if (hasSecurityFreeze && !isDone && (rIdx >= freezeDoneCount || tkEarned === 0)) {
+                    rNote = 'ملغاة أمنياً — تجميد عند ' + freezeProgressPct + '%.';
+                } else if (isDone && !hasSubStepsSkipped) {
+                    rNote = 'تم إنجاز كافة خطوات المهمة بنجاح.';
+                } else if (hasSubStepsSkipped && tk.doneStepsCount > 0) {
+                    var skipNames = skippedSubList.map(function (s) { return s.labelAr; }).join('، ');
+                    rNote = 'إنجاز (' + tk.doneStepsCount + '/' + tk.totalStepsCount + ') وتخطي: [' + skipNames + ']';
+                } else if (hasSubStepsSkipped && tk.doneStepsCount === 0) {
+                    rNote = 'تخطي خطوات المهمة بطلب التلميذ.';
+                } else if (isSkip) {
+                    rNote = 'تم تخطي المهمة من قبل التلميذ.';
+                } else if (isPart) {
+                    rNote = (tk.doneStepsCount ? ('إنجاز ' + tk.doneStepsCount + '/' + tk.totalStepsCount + ': ') : '') + (tk.deductReasons && tk.deductReasons.length > 0 ? tk.deductReasons[0] : 'استيفاء جزء من الخطوات.');
+                } else {
+                    rNote = 'لم يتم استيفاء الخطوات العملية.';
+                }
                 ctx.fillText(rNote, 250, curY + 21);
                 ctx.restore();
 
