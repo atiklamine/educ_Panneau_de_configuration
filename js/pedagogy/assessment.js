@@ -495,7 +495,10 @@
     function getTaskSignature(taskId, st) {
         if (!st) return '';
         if (taskId === 1) {
-            return String(st.displayLanguage || '') + '|' + (st.hasChangedDisplayLanguage ? '1' : '0');
+            // Once the student fulfills Task 1 by switching display language,
+            // returning to Arabic or switching display language to continue the simulation
+            // is fully permitted and must never alter the signature or trigger a deduction.
+            return st.hasChangedDisplayLanguage ? '1' : '0';
         }
         if (taskId === 2) {
             return String(st.mouseDoubleClickSpeed || '') + '|' + String(st.pointerScheme || '') + '|' + (st.mouseButtonsInverted ? '1' : '0');
@@ -605,9 +608,11 @@
     function hasMistake(taskId, title, category) {
         var cat = category || normalizeSettingCategory(title);
         for (var i = 0; i < mistakes.length; i++) {
-            if (mistakes[i].taskId === taskId) {
-                if (mistakes[i].title === title) return true;
-                if (cat && mistakes[i].settingCategory && mistakes[i].settingCategory === cat) return true;
+            if (cat && mistakes[i].settingCategory && mistakes[i].settingCategory === cat) {
+                return true;
+            }
+            if (mistakes[i].taskId === taskId && mistakes[i].title === title) {
+                return true;
             }
         }
         return false;
@@ -712,15 +717,15 @@
         var vType = 'تعديل غير مطلوب: ' + lbl;
         var observed = detail;
         if (!observed) {
-            if (cat === 'wifi') observed = 'تغيير حالة اتصال Wi-Fi (الشبكة والإنترنت)';
-            else if (cat === 'airplane') observed = 'تفعيل/تعطيل نمط الطيران (Airplane Mode)';
-            else if (cat === 'bluetooth') observed = 'تغيير حالة البلوتوث (الأجهزة)';
-            else if (cat === 'vpn') observed = 'تعديل إعدادات شبكة VPN';
-            else if (cat === 'proxy') observed = 'تعديل إعدادات البروكسي (Proxy)';
-            else if (cat === 'mouse') observed = 'تبديل الزر الأساسي للفأرة خارج المطلوب';
-            else if (cat === 'sound') observed = 'تعديل مستوى الصوت أو كتم الصوت';
-            else if (cat === 'gaming') observed = 'تعديل إعدادات وضع الألعاب';
-            else observed = 'تعديل إعدادات «' + lbl + '» خارج مهام النشاط';
+            if (cat === 'wifi') observed = 'تعديل حالة الاتصال بشبكة Wi-Fi اللاسلكية دون طلب';
+            else if (cat === 'airplane') observed = 'تعديل إعداد نمط الطيران (Airplane Mode) خارج المطلوب';
+            else if (cat === 'bluetooth') observed = 'تعديل إعدادات البلوتوث (Bluetooth) خارج متطلبات النشاط';
+            else if (cat === 'vpn') observed = 'تعديل إعدادات الشبكة الافتراضية (VPN) دون طلب';
+            else if (cat === 'proxy') observed = 'تعديل إعدادات الخادم الوكيل (Proxy) دون طلب';
+            else if (cat === 'mouse') observed = 'تبديل الزر الأساسي للفأرة خارج متطلبات المهمة';
+            else if (cat === 'sound') observed = 'تعديل مستوى الصوت أو كتم الصوت خارج المطلوب';
+            else if (cat === 'gaming') observed = 'تعديل وضع الألعاب (Game Mode) وهو غير مطلوب';
+            else observed = 'تعديل إعداد «' + lbl + '» خارج متطلبات المهام التقويمية';
         }
 
         var penAmt = Math.max(0.25, config.penalty_error || 0.25);
@@ -1086,7 +1091,7 @@
                     reason: 'الخطوة (B): إنشاء حسابي مسؤول وحذف القديم MENIAI وأحد الجديدين مع إبقاء آخر مسؤول فقط'
                 },
                 {
-                    ok: allowAcc && !!sc.stepC,
+                    ok: allowAcc && (!!sc.stepC || !!sc.guestBlockedTriggered),
                     weight: 1,
                     labelAr: '(C) تفعيل حساب الضيف والتبديل إليه واختبار حظر UAC',
                     labelFr: '(C) Activer Invité, basculer et tester le blocage UAC',
@@ -1211,6 +1216,10 @@
         for (var oIdx = 0; oIdx < enabledList.length; oIdx++) {
             if (oIdx === activeTaskIndex) continue;
             var otherTk = enabledList[oIdx];
+            // Switching display language back to Arabic after fulfilling Task 1 is permitted
+            if (otherTk.id === 1 && st.hasChangedDisplayLanguage) {
+                continue;
+            }
             var otherSig = getTaskSignature(otherTk.id, st);
             if (lastSeenSignatures[otherTk.id] === undefined) {
                 lastSeenSignatures[otherTk.id] = otherSig;

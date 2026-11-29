@@ -894,9 +894,7 @@
             var sc = data.accountScenario;
             if (!sc) return;
             sc.guestBlockedTriggered = true;
-            if (sc.guestEnabledOnce || sc.guestSwitchedOnce || this.isCurrentGuest()) {
-                sc.stepC = true;
-            }
+            sc.stepC = true;
             this.logAccountEvent('guest_uac_denied', 'حظر إجراء إداري بحساب الضيف (UAC): ' + (actionText || actionId), 'Invité', 'Invité');
             if (global.console && typeof global.console.info === 'function') {
                 global.console.info('[Scenario6C] stepC=' + sc.stepC + ' blocked=' + actionId);

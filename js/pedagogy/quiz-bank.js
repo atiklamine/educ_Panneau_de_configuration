@@ -436,6 +436,8 @@
         }
 ];
 
+    var DEFAULT_QUIZ_BANK = JSON.parse(JSON.stringify(QUIZ_BANK));
+
     global.Win11QuizBank = {
         getAllQuestions: function () {
             return QUIZ_BANK.slice();
@@ -472,6 +474,37 @@
             if (q) {
                 q.enabled = (state !== undefined) ? !!state : !q.enabled;
                 return true;
+            }
+            return false;
+        },
+        updateQuestion: function (id, updates) {
+            var q = this.getQuestionById(id);
+            if (!q || !updates) return false;
+            for (var k in updates) {
+                if (Object.prototype.hasOwnProperty.call(updates, k)) {
+                    q[k] = updates[k];
+                }
+            }
+            q.isCustomized = true;
+            return true;
+        },
+        resetQuestionToDefault: function (id) {
+            var q = this.getQuestionById(id);
+            if (!q) return false;
+            for (var i = 0; i < DEFAULT_QUIZ_BANK.length; i++) {
+                if (DEFAULT_QUIZ_BANK[i].id === id) {
+                    var def = JSON.parse(JSON.stringify(DEFAULT_QUIZ_BANK[i]));
+                    for (var k in q) {
+                        if (Object.prototype.hasOwnProperty.call(q, k) && !Object.prototype.hasOwnProperty.call(def, k)) {
+                            delete q[k];
+                        }
+                    }
+                    for (var dk in def) {
+                        q[dk] = def[dk];
+                    }
+                    q.isCustomized = false;
+                    return true;
+                }
             }
             return false;
         },

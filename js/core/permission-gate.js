@@ -161,6 +161,11 @@
         var admins = getAdminAccounts();
         var actionText = targetLabel || policy.labelAr || policy.actionId;
 
+        // Any UAC prompt appearing to the user validates Task 6 Step C (testing UAC)
+        if (global.Win11State && typeof global.Win11State.recordGuestBlockedAction === 'function') {
+            global.Win11State.recordGuestBlockedAction(policy.actionId, actionText);
+        }
+
         if (admins.length === 0) {
             showGuestDeniedDialog(policy, actionText, opts);
             if (opts && typeof opts.onDenied === 'function') opts.onDenied();
@@ -309,6 +314,9 @@
             return false;
         }
         if (policy.needsUac) {
+            if (global.Win11State && typeof global.Win11State.recordGuestBlockedAction === 'function') {
+                global.Win11State.recordGuestBlockedAction(policy.actionId, opts && opts.targetLabel ? opts.targetLabel : policy.labelAr);
+            }
             if (opts && opts.noPrompt) {
                 logUnauthorizedMistake(policy, 'نقص صلاحيات المستخدم القياسي', policy.labelAr);
                 if (opts && typeof opts.onDenied === 'function') opts.onDenied();

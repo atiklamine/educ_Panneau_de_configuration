@@ -15,6 +15,12 @@
             bd = document.createElement('div');
             bd.id = 'dialog-backdrop';
             (document.body || document.documentElement).appendChild(bd);
+        } else if (bd.parentNode) {
+            // Always bring to end of body so it floats above all other dynamic backdrops
+            bd.parentNode.appendChild(bd);
+        }
+        if (bd.style) {
+            bd.style.zIndex = '250000';
         }
         return bd;
     }
