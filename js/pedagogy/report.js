@@ -1144,6 +1144,8 @@
                 }
             }
         }
+        var penaltiesCount = (scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail)) ? scores.penaltiesDetail.length : 0;
+        var isMultiPageHtml = hasModifications || (enabledTasks.length >= 6 && penaltiesCount >= 2) || (penaltiesCount >= 4);
 
         // ==========================================
         // 2. TOP SCORE & DURATION HIGHLIGHT BAR (HIGHLIGHTED AT VERY TOP BEFORE DETAILS)
@@ -1737,9 +1739,9 @@
                 var pListInit = initialSnap.participants.map(function (p, idx) {
                     var pl = String(p.lastName || '—').trim().toUpperCase();
                     var pf = String(p.firstName || '—').trim().toUpperCase();
-                    return (idx + 1) + ') ' + pl + ' ' + pf;
-                }).join(' &nbsp;|&nbsp; ');
-                initPartsNotice = '<div style="margin-top:3px;color:#1E3A8A;font-weight:600;">' + bidi('المشاركون المسجلون في البداية:') + ' ' + bidi(pListInit) + '</div>';
+                    return '(' + (idx + 1) + ') ' + pl + ' ' + pf;
+                }).join(' — ');
+                initPartsNotice = bidi('المشاركون المسجلون في البداية: ') + '<strong>' + bidi(pListInit) + '</strong>';
             }
 
             auditRowsHtml +=
@@ -1750,8 +1752,7 @@
                     '<td style="text-align:center;font-weight:600;color:#059669;"><bdi dir="ltr">0%</bdi> ' + bidi('(انطلاق الجلسة)') + '</td>' +
                     '<td style="text-align:center;font-weight:700;color:#1E3A8A;">' + bidi('بيانات التسجيل الأصلية') + '</td>' +
                     '<td style="font-size:11.5px;line-height:1.55;white-space:normal;word-break:break-word;overflow-wrap:break-word;">' +
-                        '<div>' + bidi('الاسم: ') + '<strong>' + bidi(initialSnap.fullName) + '</strong> &nbsp;|&nbsp; ' + bidi('الفوج: ') + '<strong>' + bidi(initialSnap.classGroup) + '</strong> &nbsp;|&nbsp; ' + bidi('الجهاز: ') + '<bdi dir="ltr">#' + esc(initialSnap.pcNumber) + '</bdi></div>' +
-                        initPartsNotice +
+                        '<div>' + (initPartsNotice ? initPartsNotice : (bidi('التلميذ: ') + '<strong>' + bidi(initialSnap.fullName) + '</strong>')) + ' &nbsp;|&nbsp; ' + bidi('الفوج: ') + '<strong>' + bidi(initialSnap.classGroup) + '</strong> &nbsp;|&nbsp; ' + bidi('الجهاز: ') + '<bdi dir="ltr">#' + esc(initialSnap.pcNumber) + '</bdi></div>' +
                     '</td>' +
                 '</tr>';
 
@@ -1764,29 +1765,23 @@
 
                 for (var c = 0; c < changesList.length; c++) {
                     var ch = changesList[c];
-                    var noticeBox = '';
-                    if (ch.notice) {
-                        var noticeBg = ch.isRemoval ? '#FEF2F2' : '#F0F9FF';
-                        var noticeColor = ch.isRemoval ? '#DC2626' : '#0369A1';
-                        var noticeBorder = ch.isRemoval ? '#FECACA' : '#BAE6FD';
-                        noticeBox =
-                            '<div style="margin-top:4px;padding:4px 8px;border-radius:4px;background:' + noticeBg + ';border:1px solid ' + noticeBorder + ';color:' + noticeColor + ';font-size:11px;font-weight:700;line-height:1.4;">' +
-                                (ch.isRemoval ? '⚠️ ' : 'ℹ️ ') + bidi(ch.notice) +
-                            '</div>';
-                    }
-
-                    changesHtml +=
-                        '<div style="margin:3px 0;">' +
-                            '<strong>' + bidi(ch.labelAr || ch.field) + ':</strong> ' +
-                            '<span class="a4-audit-old">' + bidi('سابق: ') + esc(ch.oldVal) + '</span> ' +
-                            '➔ <span class="a4-audit-new">' + bidi('جديد: ') + esc(ch.newVal) + '</span>' +
-                            noticeBox +
-                        '</div>';
-
-                    if (ch.isRemoval) {
+                    if (ch.isRemoval || ch.field === 'participantsRemoved') {
+                        var noticeText = ch.notice || ('تم استبعاد/حذف ' + (ch.removedCount || 1) + ' تلاميذ مشاركين [' + (ch.removedNames ? ch.removedNames.join('، ') : '') + ']');
                         changesHtml +=
-                            '<div style="margin-top:4px;padding:5px 8px;border-radius:4px;background:#FFF5F5;border:1px solid #FECACA;color:#991B1B;font-size:11px;font-weight:700;line-height:1.4;">' +
-                                '⚠️ ' + bidi('قرار أمني: تم تجميد الجلسة نهائياً عند نسبة (' + mod.progressPercent + '%) وإلغاء استكمال المهام المتبقية (' + (100 - mod.progressPercent) + '%) لمنع استغلال رصيد الفوج السابق.') +
+                            '<div style="margin:3px 0;padding:6px 10px;border-radius:4px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:11.5px;font-weight:700;line-height:1.5;">' +
+                                '⚠️ ' + bidi(noticeText) +
+                                (ch.newVal ? ('<br><span style="color:#1E3A8A;font-weight:600;">' + bidi('التشكيلة الحالية المسجلة: ') + esc(ch.newVal) + '</span>') : '') +
+                            '</div>' +
+                            '<div style="margin-top:4px;padding:6px 10px;border-radius:4px;background:#FFF5F5;border:1px solid #FECACA;color:#991B1B;font-size:11.5px;font-weight:700;line-height:1.5;">' +
+                                '⚠️ ' + bidi('قرار أمني وتربوي: تم تجميد الجلسة نهائياً عند نسبة (' + mod.progressPercent + '%) وإلغاء استكمال المهام المتبقية (' + (100 - mod.progressPercent) + '%) لمنع استغلال رصيد الفوج السابق؛ وتُعتمد علامة ما أُنجز فقط كوثيقة تقييم رسمية غير قابلة للطعن.') +
+                            '</div>';
+                    } else {
+                        changesHtml +=
+                            '<div style="margin:3px 0;">' +
+                                '<strong>' + bidi(ch.labelAr || ch.field) + ':</strong> ' +
+                                '<span class="a4-audit-old">' + bidi('سابق: ') + esc(ch.oldVal) + '</span> ' +
+                                '➔ <span class="a4-audit-new">' + bidi('جديد: ') + esc(ch.newVal) + '</span>' +
+                                (ch.notice ? ('<div style="margin-top:3px;color:#0369A1;font-size:11px;">ℹ️ ' + bidi(ch.notice) + '</div>') : '') +
                             '</div>';
                     }
                 }
@@ -1883,7 +1878,7 @@
                                 '<div>الأستاذ المشرف: <strong>' + bidi(cfg.teacher_name) + '</strong></div>' +
                             '</div>' +
                             '<div class="a4-header-logo" style="text-align:center;">' + logoHtml + '</div>' +
-                            '<div class="a4-header-left" style="text-align:right;direction:rtl;" dir="rtl">' +
+                            '<div class="a4-header-left" style="text-align:left;direction:rtl;" dir="rtl">' +
                                 '<div>السنة الدراسية: <strong>' + esc(cfg.academic_year || '2026 / 2027') + '</strong></div>' +
                                 '<div>المستوى: <strong>' + esc(cfg.target_level || 'السنة أولى ثانوي (جذع مشترك)') + '</strong></div>' +
                                 '<div>الوحدة: <strong>لوحة التحكم وإعدادات النظام</strong></div>' +
@@ -1895,7 +1890,7 @@
                                 '<div>المؤسسة: <strong>' + bidi(cfg.institution_name) + '</strong></div>' +
                                 '<div>الأستاذ المشرف: <strong>' + bidi(cfg.teacher_name) + '</strong></div>' +
                             '</div>' +
-                            '<div class="a4-header-left" style="text-align:right;direction:rtl;" dir="rtl">' +
+                            '<div class="a4-header-left" style="text-align:left;direction:rtl;" dir="rtl">' +
                                 '<div>السنة الدراسية: <strong>' + esc(cfg.academic_year || '2026 / 2027') + '</strong></div>' +
                                 '<div>المستوى: <strong>' + esc(cfg.target_level || 'السنة أولى ثانوي (جذع مشترك)') + '</strong></div>' +
                                 '<div>الوحدة: <strong>لوحة التحكم وإعدادات النظام</strong></div>' +
@@ -1917,10 +1912,10 @@
                 // 4. Grading Methodology (Detailed Table of Tasks & Questions)
                 sectionBHtml +
 
-                (hasModifications ? (
+                (isMultiPageHtml ? (
                     // Page 1 Continuation Prompt & Footer
                     '<div class="a4-page1-continue" style="background:#F8FAFC;border:1px solid #93C5FD;border-radius:6px;padding:6px 12px;margin:8px 0;text-align:center;font-weight:700;font-size:12px;color:#1E40AF;">' +
-                        bidi('← يتبع في الصفحة (2): التفكيك الحسابي للعلامة وسجل تدقيق الجلسة (مكافحة الانتحال والتحقق الأمني)') +
+                        bidi('← يتبع في الصفحة (2): التفكيك الحسابي للعلامة والنتائج الرسمية وتوقيع الأستاذ' + (hasModifications ? ' وسجل تدقيق الجلسة' : '')) +
                     '</div>' +
                     '<div class="a4-page-footer-strip" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:6px;border-top:1px solid #E2E8F0;font-size:10px;color:#94A3B8;">' +
                         '<div>' + bidi('محاكاة بيئة التعامل مع الحاسوب (لوحة التحكم Windows 11) — مادة الإعلام الآلي') + '</div>' +
@@ -2531,25 +2526,19 @@
             ctx.fillStyle = '#64748B';
             ctx.fillText('اسم المحاكاة: بيئة التعامل مع الحاسوب', 1150, 158);
 
-            // Left Block: Academic Year & Level & Unit (100% Arabic)
-            ctx.textAlign = 'right';
-            ctx.font = '12.5px "Segoe UI", Tahoma, sans-serif';
-            ctx.fillStyle = '#64748B';
-            ctx.fillText('السنة الدراسية:', 540, 115);
-            ctx.font = 'bold 13.5px "Segoe UI", Tahoma, sans-serif';
+            // Left Block: Academic Year & Level & Unit (100% Arabic, Aligned to LEFT flush with border)
+            ctx.textAlign = 'left';
+            ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#0F172A';
-            ctx.fillText(cfg.academic_year || '2026 / 2027', 450, 115);
+            ctx.fillText('السنة الدراسية: ' + (cfg.academic_year || '2026 / 2027'), 80, 115);
 
-            ctx.font = '12.5px "Segoe UI", Tahoma, sans-serif';
-            ctx.fillStyle = '#64748B';
-            ctx.fillText('المستوى:', 540, 137);
-            ctx.font = 'bold 13px "Segoe UI", Tahoma, sans-serif';
-            ctx.fillStyle = '#0F172A';
-            ctx.fillText(cfg.target_level || 'السنة أولى ثانوي (جذع مشترك)', 480, 137);
+            ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
+            ctx.fillStyle = '#334155';
+            ctx.fillText('المستوى: ' + (cfg.target_level || 'السنة أولى ثانوي (جذع مشترك علوم وتكنولوجيا / آداب)'), 80, 137);
 
-            ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
+            ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#64748B';
-            ctx.fillText('الوحدة: لوحة التحكم وإعدادات النظام', 540, 158);
+            ctx.fillText('الوحدة: لوحة التحكم وإعدادات النظام', 80, 158);
 
             // Main Title Banner (Y = 170..220)
             ctx.fillStyle = '#F8FAFC';
@@ -3521,15 +3510,26 @@
                 tCtx.fillStyle = '#0F172A';
                 tCtx.fillText('بيانات أصلية', 725, curY + 28);
 
+                // Initial Snapshot Row (Col 6: Consolidated single clean line, zero repetition)
+                var initLine1, initLine2;
+                if (initSnap.participants && Array.isArray(initSnap.participants) && initSnap.participants.length > 1) {
+                    var pListStr = initSnap.participants.map(function (p, pIdx) {
+                        return '(' + (pIdx + 1) + ') ' + ((p.lastName || '') + ' ' + (p.firstName || '')).trim();
+                    }).join(' — ');
+                    initLine1 = 'المشاركون الأصليون (عمل مشترك): ' + pListStr;
+                    initLine2 = 'الفوج التربوي: ' + (initSnap.group || initSnap.classGroup || '1') + ' | رقم الجهاز: #' + (initSnap.pcNumber || '01');
+                } else {
+                    initLine1 = 'التلميذ المسجل: ' + initNames;
+                    initLine2 = 'الفوج التربوي: ' + (initSnap.group || initSnap.classGroup || '1') + ' | رقم الجهاز: #' + (initSnap.pcNumber || '01');
+                }
+
                 tCtx.textAlign = 'right';
                 tCtx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
                 tCtx.fillStyle = '#0F172A';
-                var initLine1 = 'الاسم: ' + initNames + ' | فوج: ' + (initSnap.group || '1') + ' | جهاز #' + (initSnap.pcNumber || '01');
                 tCtx.fillText(initLine1, 635, curY + 18);
 
                 tCtx.font = '11px "Segoe UI", Tahoma, sans-serif';
                 tCtx.fillStyle = '#64748B';
-                var initLine2 = 'المشاركون في البداية: ' + (initSnap.participants && initSnap.participants.length > 0 ? initSnap.participants.map(function (p, pIdx) { return '(' + (pIdx + 1) + ') ' + ((p.lastName || '') + ' ' + (p.firstName || '')).trim(); }).join(' | ') : initNames);
                 tCtx.fillText(initLine2, 635, curY + 36);
 
                 curY += 48;
@@ -3545,51 +3545,57 @@
 
                     var fieldSummary = mItem.fieldSummary || (changesList.map(function (c) { return c.labelAr || c.field; }).join('، ') + (isRem ? ' [تجميد المحاكاة]' : ''));
 
-                    var col5Lines = [];
+                    // Col 5: Always wrap text strictly within column width (maxWidth = 135px)
+                    var col5Lines = wrapCanvasText(tCtx, fieldSummary, 135);
                     if (isRem) {
-                        col5Lines.push(fieldSummary);
                         col5Lines.push('[إلغاء الاستكمال]');
-                    } else {
-                        col5Lines = wrapCanvasText(tCtx, fieldSummary, 140);
                     }
 
+                    // Col 6: Precise, authoritative phrasing with zero duplicate names
                     var col6Blocks = [];
                     for (var c = 0; c < changesList.length; c++) {
                         var ch = changesList[c];
-                        var diffText = (ch.labelAr || ch.field) + ': سابق: ' + (ch.oldVal || '—') + ' ➔ جديد: ' + (ch.newVal || '—');
-                        tCtx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
-                        var cdLines = wrapCanvasText(tCtx, diffText, 540);
-                        col6Blocks.push({ font: 'bold 11.5px "Segoe UI", Tahoma, sans-serif', color: '#0F172A', lines: cdLines });
-
-                        if (ch.notice) {
+                        if (ch.field === 'participantsRemoved' || ch.isRemoval) {
+                            var rNoticeText = ch.notice || ('تم استبعاد/حذف ' + (ch.removedCount || 1) + ' تلاميذ مشاركين [' + (ch.removedNames ? ch.removedNames.join('، ') : '') + ']');
                             tCtx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
-                            var crLines = wrapCanvasText(tCtx, (ch.isRemoval ? '⚠️ ' : 'ℹ️ ') + ch.notice, 540);
-                            col6Blocks.push({ font: 'bold 11.5px "Segoe UI", Tahoma, sans-serif', color: ch.isRemoval ? '#B45309' : '#0369A1', lines: crLines });
+                            var rLines = wrapCanvasText(tCtx, '⚠️ ' + rNoticeText, 530);
+                            col6Blocks.push({ font: 'bold 11.5px "Segoe UI", Tahoma, sans-serif', color: '#B45309', lines: rLines });
+
+                            if (ch.newVal) {
+                                tCtx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                                var nLines = wrapCanvasText(tCtx, 'التشكيلة الحالية المسجلة: ' + ch.newVal, 530);
+                                col6Blocks.push({ font: '11px "Segoe UI", Tahoma, sans-serif', color: '#0F172A', lines: nLines });
+                            }
+                        } else {
+                            var diffText = (ch.labelAr || ch.field) + ': سابق: ' + (ch.oldVal || '—') + ' ➔ جديد: ' + (ch.newVal || '—');
+                            tCtx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+                            var cdLines = wrapCanvasText(tCtx, diffText, 530);
+                            col6Blocks.push({ font: 'bold 11px "Segoe UI", Tahoma, sans-serif', color: '#0F172A', lines: cdLines });
+
+                            if (ch.notice) {
+                                tCtx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                                var crLines = wrapCanvasText(tCtx, 'ℹ️ ' + ch.notice, 530);
+                                col6Blocks.push({ font: '11px "Segoe UI", Tahoma, sans-serif', color: '#0369A1', lines: crLines });
+                            }
                         }
                     }
 
                     var mDiffs = Array.isArray(mItem.diffs) ? mItem.diffs : [];
                     for (var d = 0; d < mDiffs.length; d++) {
                         var diffStr = mDiffs[d];
-                        tCtx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
-                        var dLines = wrapCanvasText(tCtx, diffStr, 540);
-                        col6Blocks.push({ font: 'bold 11.5px "Segoe UI", Tahoma, sans-serif', color: '#0F172A', lines: dLines });
-                    }
-
-                    if (mItem.removalNotice) {
-                        tCtx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
-                        var rLines = wrapCanvasText(tCtx, mItem.removalNotice, 540);
-                        col6Blocks.push({ font: 'bold 11.5px "Segoe UI", Tahoma, sans-serif', color: '#B45309', lines: rLines });
+                        tCtx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+                        var dLines = wrapCanvasText(tCtx, diffStr, 530);
+                        col6Blocks.push({ font: 'bold 11px "Segoe UI", Tahoma, sans-serif', color: '#0F172A', lines: dLines });
                     }
 
                     if (isRem) {
-                        var secRul1 = '⚠️ قرار أمني: تم تجميد الجلسة نهائياً عند (' + mItem.progressPercent + '%) وإلغاء المهام المتبقية (' + (100 - mItem.progressPercent) + '%) لمنع استغلال رصيد الفوج السابق.';
+                        var secRul1 = '⚠️ قرار أمني وتربوي: تم تجميد الجلسة نهائياً عند (' + mItem.progressPercent + '%) وإلغاء المهام المتبقية (' + (100 - mItem.progressPercent) + '%) لمنع استغلال رصيد الفوج السابق.';
                         tCtx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
-                        var sr1Lines = wrapCanvasText(tCtx, secRul1, 540);
+                        var sr1Lines = wrapCanvasText(tCtx, secRul1, 530);
                         col6Blocks.push({ font: 'bold 11px "Segoe UI", Tahoma, sans-serif', color: '#DC2626', lines: sr1Lines });
 
                         var secRul2 = '■ قرار تربوي: لا يُمنح التلميذ الجديد أي نقاط إضافية، وتُعتمد علامة ما أُنجز فقط كوثيقة تقييم رسمية غير قابلة للطعن.';
-                        var sr2Lines = wrapCanvasText(tCtx, secRul2, 540);
+                        var sr2Lines = wrapCanvasText(tCtx, secRul2, 530);
                         col6Blocks.push({ font: 'bold 11px "Segoe UI", Tahoma, sans-serif', color: '#991B1B', lines: sr2Lines });
                     }
 
@@ -3646,7 +3652,11 @@
                     tCtx.fillStyle = '#2563EB';
                     tCtx.fillText(mItem.progressPercent + '% (' + mItem.doneTasksCount + '/' + mItem.totalTasksCount + ')', 860, midRowY);
 
-                    // Col 5: البيان المعدل والإجراء
+                    // Col 5: البيان المعدل والإجراء (Strict clipping to prevent cross-column spill)
+                    tCtx.save();
+                    tCtx.beginPath();
+                    tCtx.rect(647, curY + 2, 156, modRowH - 4);
+                    tCtx.clip();
                     tCtx.textAlign = 'center';
                     var startCol5Y = curY + 16;
                     for (var cl = 0; cl < col5Lines.length; cl++) {
@@ -3660,8 +3670,13 @@
                         }
                         tCtx.fillText(cLine, 725, startCol5Y + (cl * 17));
                     }
+                    tCtx.restore();
 
-                    // Col 6: تفاصيل التغيير والقرار الأمني
+                    // Col 6: تفاصيل التغيير والقرار الأمني (Strict clipping to prevent cross-column spill)
+                    tCtx.save();
+                    tCtx.beginPath();
+                    tCtx.rect(82, curY + 2, 560, modRowH - 4);
+                    tCtx.clip();
                     tCtx.textAlign = 'right';
                     var startCol6Y = curY + 16;
                     var lineOffset = 0;
@@ -3674,6 +3689,7 @@
                             lineOffset++;
                         }
                     }
+                    tCtx.restore();
 
                     curY += modRowH;
                 }
@@ -3682,9 +3698,9 @@
             }
 
             function drawSignatureBox(tCtx, startY) {
-                var ySig = Math.max(startY + 16, 1420);
-                if (ySig + 110 > 1680) ySig = 1560; // safety cap before footer at 1690
                 var sigBoxH = 105;
+                var ySig = Math.max(startY + 20, 1540);
+                if (ySig + sigBoxH > 1675) ySig = Math.max(startY + 10, 1555);
 
                 tCtx.lineWidth = 1.5;
                 tCtx.strokeStyle = '#64748B';
@@ -3711,7 +3727,13 @@
                 tCtx.fillText('حرر في: ' + dateFormatted, 1140, ySig + 98);
             }
 
-            if (hasModifications) {
+            // Estimate Section C height & determine if multi-page is required to prevent ANY overlap
+            var penaltiesList = (scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail)) ? scores.penaltiesDetail : [];
+            var estimatedSecCHeight = 36 + 38 + (penaltiesList.length > 0 ? (76 + penaltiesList.length * 22) : 0) + 170 + 20;
+            var sigBoxNeededH = 130;
+            var isMultiPage = hasModifications || ((curY + estimatedSecCHeight + sigBoxNeededH) > 1530);
+
+            if (isMultiPage) {
                 // Page 1: Add Continuation Prompt & Footer
                 ctx.fillStyle = '#F8FAFC';
                 ctx.strokeStyle = '#93C5FD';
@@ -3721,7 +3743,7 @@
                 ctx.textAlign = 'center';
                 ctx.font = 'bold 13.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#1E40AF';
-                ctx.fillText('← يتبع في الصفحة (2): التفكيك الحسابي للعلامة وسجل تدقيق الجلسة (مكافحة الانتحال والتحقق الأمني)', 620, curY + 46);
+                ctx.fillText('← يتبع في الصفحة (2): التفكيك الحسابي للعلامة والنتائج الرسمية وتوقيع الأستاذ' + (hasModifications ? ' وسجل تدقيق الجلسة' : ''), 620, curY + 46);
 
                 drawFooter(ctx, 1, 2);
 
@@ -3731,7 +3753,7 @@
                 var page1Bytes = new Uint8Array(bin_1.length);
                 for (var i1 = 0; i1 < bin_1.length; i1++) page1Bytes[i1] = bin_1.charCodeAt(i1) & 0xFF;
 
-                // Page 2: Create canvas2 and render Section C, D, Signature Box, Footer
+                // Page 2: Create canvas2 and render Section C, D (if any), Signature Box, Footer
                 var canvas2 = document.createElement('canvas');
                 canvas2.width = 1240;
                 canvas2.height = 1754;
@@ -3739,35 +3761,43 @@
                 ctx2.fillStyle = '#FFFFFF';
                 ctx2.fillRect(0, 0, 1240, 1754);
 
-                // Outer border
-                ctx2.strokeStyle = '#1E3A8A';
-                ctx2.lineWidth = 2;
-                ctx2.strokeRect(80, 46, 1080, 1662);
+                // Set direction to RTL
+                ctx2.direction = 'rtl';
 
-                // Page 2 Top Header Strip
-                ctx2.fillStyle = '#F1F5F9';
-                ctx2.strokeStyle = '#CBD5E1';
+                // Double border with smooth rounded corners — EXACT MATCH TO PAGE 1!
+                ctx2.lineWidth = 4;
+                ctx2.strokeStyle = '#1E3A8A';
+                drawRoundedRect(ctx2, 40, 40, 1160, 1674, 8, false, true);
                 ctx2.lineWidth = 1;
-                drawRoundedRect(ctx2, 80, 64, 1080, 44, 6, true, true);
+                ctx2.strokeStyle = '#94A3B8';
+                drawRoundedRect(ctx2, 46, 46, 1148, 1662, 6, false, true);
+
+                // Page 2 Top Header Strip (Matching Page 1 elegance)
+                ctx2.fillStyle = '#F8FAFC';
+                ctx2.strokeStyle = '#CBD5E1';
+                ctx2.lineWidth = 1.5;
+                drawRoundedRect(ctx2, 80, 64, 1080, 46, 6, true, true);
 
                 ctx2.textAlign = 'right';
                 ctx2.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                ctx2.fillStyle = '#334155';
-                ctx2.fillText('المؤسسة: ' + instStr + ' | مادة الإعلام الآلي', 1140, 91);
+                ctx2.fillStyle = '#1E3A8A';
+                ctx2.fillText('المؤسسة: ' + instStr + ' | مادة الإعلام الآلي', 1140, 92);
 
                 ctx2.textAlign = 'center';
                 ctx2.font = 'bold 13.5px "Segoe UI", Tahoma, sans-serif';
                 ctx2.fillStyle = '#1E3A8A';
-                ctx2.fillText('بطاقة تقويم الأعمال التطبيقية — تابع النتائج وتدقيق الجلسة', 620, 91);
+                ctx2.fillText('بطاقة تقويم الأعمال التطبيقية — تابع النتائج وتدقيق الجلسة', 620, 92);
 
                 ctx2.textAlign = 'left';
                 ctx2.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
                 ctx2.fillStyle = '#475569';
-                ctx2.fillText('السنة الدراسية: ' + (cfg.academic_year || '2026 / 2027') + ' | ' + reportNumber, 100, 91);
+                ctx2.fillText('السنة الدراسية: ' + (cfg.academic_year || '2026 / 2027') + ' | ' + reportNumber, 100, 92);
 
                 var curY2 = 126;
                 curY2 = drawSectionC(ctx2, curY2);
-                curY2 = drawSectionD(ctx2, curY2);
+                if (hasModifications) {
+                    curY2 = drawSectionD(ctx2, curY2);
+                }
                 drawSignatureBox(ctx2, curY2);
                 drawFooter(ctx2, 2, 2);
 
@@ -3782,7 +3812,12 @@
                     { jpegBytes: page2Bytes, width: 1240, height: 1754 }
                 ]);
             } else {
-                // Page 1: Single page layout
+                // Page 1: Single page layout (Everything fits cleanly without overlap)
+                curY = drawSectionC(ctx, curY);
+                drawSignatureBox(ctx, curY);
+                drawFooter(ctx, 1, 1);
+
+                var dUrl = canvas.toDataURL('image/jpeg', 0.94);
                 curY = drawSectionC(ctx, curY);
                 drawSignatureBox(ctx, curY);
                 drawFooter(ctx, 1, 1);

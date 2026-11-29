@@ -2103,8 +2103,9 @@
                         removedNames.push(formatPartName(prevParticipants[fallbackIdx]));
                     }
                 }
-                var remLabel = (removedCount === 1) ? 'حذف تلميذ من المحاكاة (1)' : ('حذف تلاميذ من المحاكاة (' + removedCount + ')');
-                var remNotice = 'تم استبعاد/حذف ' + (removedCount === 1 ? 'تلميذ مشارك' : (removedCount + ' تلاميذ مشاركين')) +
+                var remCount = removedNames.length || removedCount || 1;
+                var remLabel = (remCount === 1) ? 'حذف تلميذ من المحاكاة (1)' : ('حذف تلاميذ من المحاكاة (' + remCount + ')');
+                var remNotice = 'تم استبعاد/حذف ' + (remCount === 1 ? 'تلميذ مشارك' : (remCount + ' تلاميذ مشاركين')) +
                     ' [' + removedNames.join('، ') + '] من المحاكاة بعد إنجاز ' +
                     doneCount + ' من أصل ' + activeTasks.length + ' مهام (' + progPct + '%) عند التوقيت ' + curElapsedFormatted + '.';
 
@@ -2113,7 +2114,7 @@
                     labelAr: remLabel,
                     oldVal: prevPartStr,
                     newVal: nextPartStr,
-                    removedCount: removedCount,
+                    removedCount: remCount,
                     removedNames: removedNames,
                     notice: remNotice,
                     isRemoval: true
