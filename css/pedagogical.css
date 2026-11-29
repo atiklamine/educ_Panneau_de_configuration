@@ -610,7 +610,8 @@ html[dir="ltr"] .hud-resize-corner {
     flex: 1 1 50%;
     background: #F0FDF4;
     border: 2px solid #16A34A;
-    border-radius: 6px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     padding: 8px 10px;
     text-align: center;
     box-sizing: border-box;
@@ -627,7 +628,8 @@ html[dir="ltr"] .hud-resize-corner {
     flex: 1 1 50%;
     background: #EFF6FF;
     border: 2px solid #2563EB;
-    border-radius: 6px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
     padding: 8px 10px;
     text-align: center;
     box-sizing: border-box;
@@ -694,23 +696,36 @@ html[dir="ltr"] .hud-resize-corner {
 .a4-report-table {
     width: 100% !important;
     table-layout: fixed !important;
-    border-collapse: collapse;
-    margin: 6px 0 8px 0;
+    border-collapse: separate !important;
+    border-spacing: 0 !important;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 8px 0 10px 0;
     font-size: 11px;
     box-sizing: border-box;
+    background: #FFFFFF;
 }
 .a4-report-table th,
 .a4-report-table td {
-    border: 1px solid #CBD5E1;
-    padding: 6px 5px !important;
-    vertical-align: middle;
+    border-bottom: 1px solid #CBD5E1;
+    border-left: 1px solid #E2E8F0;
+    padding: 7px 6px !important;
+    vertical-align: top !important; /* Top-aligned as requested by teacher */
     word-wrap: break-word;
     overflow-wrap: break-word;
     word-break: normal;
     white-space: normal;
     box-sizing: border-box;
-    overflow: hidden;
-    line-height: 1.4 !important;
+    line-height: 1.45 !important;
+}
+.a4-report-table th:last-child,
+.a4-report-table td:last-child {
+    border-left: none;
+}
+.a4-report-table tbody tr:last-child td,
+.a4-report-table tfoot tr:last-child td {
+    border-bottom: none;
 }
 .a4-report-table th {
     background: #F1F5F9;
@@ -719,6 +734,7 @@ html[dir="ltr"] .hud-resize-corner {
     font-size: 10.5px;
     line-height: 1.35;
     text-align: center;
+    border-bottom: 1.5px solid #CBD5E1;
 }
 .a4-quiz-disabled-notice {
     background: #FFFBEB;

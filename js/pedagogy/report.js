@@ -1339,17 +1339,17 @@
             // Practical Task Row
             rowsHtml +=
                 '<tr>' +
-                    '<td style="text-align:center;font-weight:700;color:#64748B;">' + (i + 1) + '</td>' +
-                    '<td><strong>' + bidi(tk.titleAr) + '</strong>' + (tk.critical ? ' <span class="a4-crit-badge">(أساسية)</span>' : '') + '</td>' +
-                    '<td style="text-align:center;"><span class="a4-type-badge is-task">مهمة عملية</span></td>' +
-                    '<td style="text-align:center;">' + badgeHtml + '</td>' +
-                    '<td style="text-align:center;">' + (isDone ? '<bdi dir="ltr">1</bdi>' : '-') + '</td>' +
-                    '<td style="text-align:center;font-weight:600;"><bdi dir="ltr">' + tkMax.toFixed(2) + '</bdi></td>' +
-                    '<td style="text-align:center;font-weight:700;color:#1E3A8A;"><bdi dir="ltr">' + tkEarned.toFixed(2) + '</bdi></td>' +
-                    '<td style="text-align:center;' + (tkDeduct > 0 ? 'color:#DC2626;font-weight:700;' : 'color:#64748B;') + '">' +
+                    '<td style="text-align:center;font-weight:700;color:#64748B;vertical-align:top;padding-top:7px;">' + (i + 1) + '</td>' +
+                    '<td style="vertical-align:top;padding-top:7px;"><strong>' + bidi(tk.titleAr) + '</strong>' + (tk.critical ? ' <span class="a4-crit-badge">(أساسية)</span>' : '') + '</td>' +
+                    '<td style="text-align:center;vertical-align:top;padding-top:7px;"><span class="a4-type-badge is-task">مهمة عملية</span></td>' +
+                    '<td style="text-align:center;vertical-align:top;padding-top:7px;">' + badgeHtml + '</td>' +
+                    '<td style="text-align:center;vertical-align:top;padding-top:7px;">' + (isDone ? '<bdi dir="ltr">1</bdi>' : '-') + '</td>' +
+                    '<td style="text-align:center;font-weight:600;vertical-align:top;padding-top:7px;"><bdi dir="ltr">' + tkMax.toFixed(2) + '</bdi></td>' +
+                    '<td style="text-align:center;font-weight:700;color:#1E3A8A;vertical-align:top;padding-top:7px;"><bdi dir="ltr">' + tkEarned.toFixed(2) + '</bdi></td>' +
+                    '<td style="text-align:center;' + (tkDeduct > 0 ? 'color:#DC2626;font-weight:700;' : 'color:#64748B;') + 'vertical-align:top;padding-top:7px;">' +
                         (tkDeduct > 0 ? ('<bdi dir="ltr">-' + tkDeduct.toFixed(2) + '</bdi>') : '<bdi dir="ltr">0.00</bdi>') +
                     '</td>' +
-                    '<td style="font-size:11px;color:#334155;">' + bidi(reasonTxt) + '</td>' +
+                    '<td style="font-size:11px;color:#334155;vertical-align:top;padding-top:7px;line-height:1.45;">' + bidi(reasonTxt) + '</td>' +
                 '</tr>';
 
             // Quiz Row (only if quizzes active and not disabled for this task)
@@ -1463,17 +1463,17 @@
 
                 rowsHtml +=
                     '<tr style="background:#FAFAFA;">' +
-                        '<td style="text-align:center;font-weight:700;color:#7C3AED;">س' + (i + 1) + '</td>' +
-                        '<td style="padding-right:16px;">' + bidi(qNameText) + '</td>' +
-                        '<td style="text-align:center;"><span class="a4-type-badge is-quiz">سؤال تقويمي</span></td>' +
-                        '<td style="text-align:center;">' + qStatusHtml + '</td>' +
-                        '<td style="text-align:center;">' + qAttemptsCellHtml + '</td>' +
-                        '<td style="text-align:center;font-weight:600;"><bdi dir="ltr">' + qMax.toFixed(2) + '</bdi></td>' +
-                        '<td style="text-align:center;font-weight:700;color:#7C3AED;">' + qEarnedCellHtml + '</td>' +
-                        '<td style="text-align:center;' + (qDeduct > 0 ? 'color:#DC2626;font-weight:700;' : 'color:#64748B;') + '">' +
+                        '<td style="text-align:center;font-weight:700;color:#7C3AED;vertical-align:top;padding-top:7px;">س' + (i + 1) + '</td>' +
+                        '<td style="padding-right:16px;vertical-align:top;padding-top:7px;">' + bidi(qNameText) + '</td>' +
+                        '<td style="text-align:center;vertical-align:top;padding-top:7px;"><span class="a4-type-badge is-quiz">سؤال تقويمي</span></td>' +
+                        '<td style="text-align:center;vertical-align:top;padding-top:7px;">' + qStatusHtml + '</td>' +
+                        '<td style="text-align:center;vertical-align:top;padding-top:7px;">' + qAttemptsCellHtml + '</td>' +
+                        '<td style="text-align:center;font-weight:600;vertical-align:top;padding-top:7px;"><bdi dir="ltr">' + qMax.toFixed(2) + '</bdi></td>' +
+                        '<td style="text-align:center;font-weight:700;color:#7C3AED;vertical-align:top;padding-top:7px;">' + qEarnedCellHtml + '</td>' +
+                        '<td style="text-align:center;' + (qDeduct > 0 ? 'color:#DC2626;font-weight:700;' : 'color:#64748B;') + 'vertical-align:top;padding-top:7px;">' +
                             (qDeduct > 0 ? ('<bdi dir="ltr">-' + qDeduct.toFixed(2) + '</bdi>') : '<bdi dir="ltr">0.00</bdi>') +
                         '</td>' +
-                        '<td style="font-size:11px;color:#64748B;">' + bidi(qNotes) + '</td>' +
+                        '<td style="font-size:11px;color:#64748B;vertical-align:top;padding-top:7px;line-height:1.45;">' + bidi(qNotes) + '</td>' +
                     '</tr>';
             }
         }
@@ -1482,11 +1482,11 @@
         var totalUnearnedWeight = Number(Math.max(0, grandTotalMax - grandTotalEarned).toFixed(2));
         var tableFooterHtml =
             '<tr style="background:#F8FAFC;font-weight:700;border-top:2px solid #CBD5E1;">' +
-                '<td colspan="5" style="text-align:left;padding:6px 10px;font-size:11.5px;">' + bidi('المجموع الكلي لنقاط الأداء (المهام والأسئلة):') + '</td>' +
-                '<td style="text-align:center;"><bdi dir="ltr">' + grandTotalMax.toFixed(2) + '</bdi></td>' +
-                '<td style="text-align:center;color:#1E3A8A;font-size:12.5px;"><bdi dir="ltr">' + grandTotalEarned.toFixed(2) + '</bdi></td>' +
-                '<td style="text-align:center;color:#DC2626;"><bdi dir="ltr">-' + totalUnearnedWeight.toFixed(2) + '</bdi></td>' +
-                '<td style="font-size:11px;color:#334155;padding:6px 10px;">' +
+                '<td colspan="5" style="text-align:left;padding:7px 10px;font-size:11.5px;vertical-align:top;">' + bidi('المجموع الكلي لنقاط الأداء (المهام والأسئلة):') + '</td>' +
+                '<td style="text-align:center;vertical-align:top;padding-top:7px;"><bdi dir="ltr">' + grandTotalMax.toFixed(2) + '</bdi></td>' +
+                '<td style="text-align:center;color:#1E3A8A;font-size:12.5px;vertical-align:top;padding-top:7px;"><bdi dir="ltr">' + grandTotalEarned.toFixed(2) + '</bdi></td>' +
+                '<td style="text-align:center;color:#DC2626;vertical-align:top;padding-top:7px;"><bdi dir="ltr">-' + totalUnearnedWeight.toFixed(2) + '</bdi></td>' +
+                '<td style="font-size:11px;color:#334155;padding:7px 10px;vertical-align:top;line-height:1.45;">' +
                     bidi('استيفاء ') + '<bdi dir="ltr"><strong>' + grandTotalEarned.toFixed(2) + '</strong></bdi>' + bidi(' من أصل ') + '<bdi dir="ltr"><strong>' + grandTotalMax.toFixed(2) + '</strong></bdi>' + bidi(' نقطة (الضائع: -') + '<bdi dir="ltr"><strong>' + totalUnearnedWeight.toFixed(2) + '</strong></bdi>' + bidi(' ن — توازن تام: ') + '<bdi dir="ltr">' + grandTotalMax.toFixed(2) + ' - ' + totalUnearnedWeight.toFixed(2) + ' = ' + grandTotalEarned.toFixed(2) + '</bdi>' + bidi(')') +
                 '</td>' +
             '</tr>';
@@ -1494,13 +1494,13 @@
         if (pen > 0 && cfg.show_penalties !== false) {
             tableFooterHtml +=
                 '<tr style="background:#FFF5F5;color:#991B1B;font-weight:700;border-top:1px dashed #FECACA;">' +
-                    '<td colspan="5" style="text-align:left;padding:5px 10px;font-size:11px;color:#991B1B;">' +
+                    '<td colspan="5" style="text-align:left;padding:6px 10px;font-size:11px;color:#991B1B;vertical-align:top;">' +
                         bidi('خصومات عامة (مخالفة تسلسل المهام النشطة)') + ' <span style="font-size:10px;color:#7F1D1D;">(' + bidi('خصم مباشر من رصيد الـ 20') + '):</span>' +
                     '</td>' +
-                    '<td style="text-align:center;font-size:10px;color:#64748B;">' + bidi('(من رصيد 20)') + '</td>' +
-                    '<td style="text-align:center;color:#64748B;">-</td>' +
-                    '<td style="text-align:center;font-weight:700;color:#DC2626;"><bdi dir="ltr">-' + pen.toFixed(2) + '</bdi></td>' +
-                    '<td style="font-size:10.5px;color:#991B1B;padding:5px 10px;">' +
+                    '<td style="text-align:center;font-size:10px;color:#64748B;vertical-align:top;padding-top:6px;">' + bidi('(من رصيد 20)') + '</td>' +
+                    '<td style="text-align:center;color:#64748B;vertical-align:top;padding-top:6px;">-</td>' +
+                    '<td style="text-align:center;font-weight:700;color:#DC2626;vertical-align:top;padding-top:6px;"><bdi dir="ltr">-' + pen.toFixed(2) + '</bdi></td>' +
+                    '<td style="font-size:10.5px;color:#991B1B;padding:6px 10px;vertical-align:top;line-height:1.45;">' +
                         bidi('خصم جزائي مباشر يُطرح من العلامة بعد تطبيق القاعدة الثلاثية (انظر تفصيل الخطوة 5 بالقسم ج)') +
                     '</td>' +
                 '</tr>';
@@ -1515,26 +1515,26 @@
                 '<table class="a4-report-table">' +
                     '<colgroup>' +
                         '<col style="width:3.5%;">' +
-                        '<col style="width:26%;">' +
+                        '<col style="width:27%;">' +
                         '<col style="width:8%;">' +
                         '<col style="width:10%;">' +
+                        '<col style="width:5.5%;">' +
                         '<col style="width:6.5%;">' +
-                        '<col style="width:8%;">' +
-                        '<col style="width:8%;">' +
-                        '<col style="width:7%;">' +
-                        '<col style="width:23%;">' +
+                        '<col style="width:6.5%;">' +
+                        '<col style="width:6.5%;">' +
+                        '<col style="width:26.5%;">' +
                     '</colgroup>' +
                     '<thead>' +
                         '<tr>' +
                             '<th style="width:3.5%;text-align:center;">#</th>' +
-                            '<th style="width:26%;text-align:right;">' + bidi('المهمة التطبيقية أو السؤال التقويمي') + '</th>' +
+                            '<th style="width:27%;text-align:right;">' + bidi('المهمة التطبيقية أو السؤال التقويمي') + '</th>' +
                             '<th style="width:8%;text-align:center;">' + bidi('النوع') + '</th>' +
                             '<th style="width:10%;text-align:center;">' + bidi('الحالة') + '</th>' +
-                            '<th style="width:6.5%;text-align:center;">' + bidi('المحاولات') + '</th>' +
-                            '<th style="width:8%;text-align:center;" title="' + bidi('المعامل الأقصى') + '">' + bidi('النقطة الكاملة') + '</th>' +
-                            '<th style="width:8%;text-align:center;" title="' + bidi('النقاط المحصلة') + '">' + bidi('الممنوحة') + '</th>' +
-                            '<th style="width:7%;text-align:center;" title="' + bidi('الخصم أو الفارق الضائع') + '">' + bidi('الضائع') + '</th>' +
-                            '<th style="width:23%;text-align:right;">' + bidi('الملاحظات وتفاصيل الإنجاز') + '</th>' +
+                            '<th style="width:5.5%;text-align:center;">' + bidi('المحاولات') + '</th>' +
+                            '<th style="width:6.5%;text-align:center;" title="' + bidi('المعامل الأقصى') + '">' + bidi('النقطة الكاملة') + '</th>' +
+                            '<th style="width:6.5%;text-align:center;" title="' + bidi('النقاط المحصلة') + '">' + bidi('الممنوحة') + '</th>' +
+                            '<th style="width:6.5%;text-align:center;" title="' + bidi('الخصم أو الفارق الضائع') + '">' + bidi('الضائع') + '</th>' +
+                            '<th style="width:26.5%;text-align:right;">' + bidi('الملاحظات وتفاصيل الإنجاز') + '</th>' +
                         '</tr>' +
                     '</thead>' +
                     '<tbody>' +
@@ -2121,6 +2121,177 @@
         return lines;
     }
 
+    function drawRoundedRect(ctx, x, y, w, h, r, fill, stroke) {
+        r = Math.min(r || 0, Math.abs(w) / 2, Math.abs(h) / 2);
+        if (r <= 0) {
+            if (fill) ctx.fillRect(x, y, w, h);
+            if (stroke) ctx.strokeRect(x, y, w, h);
+            return;
+        }
+        ctx.beginPath();
+        if (typeof ctx.arcTo === 'function') {
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+        } else if (typeof ctx.arc === 'function') {
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.arc(x + w - r, y + r, r, -Math.PI / 2, 0);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.arc(x + w - r, y + h - r, r, 0, Math.PI / 2);
+            ctx.lineTo(x + r, y + h);
+            ctx.arc(x + r, y + h - r, r, Math.PI / 2, Math.PI);
+            ctx.lineTo(x, y + r);
+            ctx.arc(x + r, y + r, r, Math.PI, -Math.PI / 2);
+        } else {
+            ctx.rect(x, y, w, h);
+        }
+        ctx.closePath();
+        if (fill) ctx.fill();
+        if (stroke) ctx.stroke();
+    }
+
+    function drawCanvasIconCheck(ctx, cx, cy, sz, color) {
+        ctx.save();
+        ctx.strokeStyle = color || '#15803D';
+        ctx.lineWidth = 1.8;
+        if (typeof ctx.lineCap !== 'undefined') ctx.lineCap = 'round';
+        if (typeof ctx.lineJoin !== 'undefined') ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - (sz * 0.4), cy);
+        ctx.lineTo(cx - (sz * 0.1), cy + (sz * 0.35));
+        ctx.lineTo(cx + (sz * 0.45), cy - (sz * 0.35));
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawCanvasIconCross(ctx, cx, cy, sz, color) {
+        ctx.save();
+        ctx.strokeStyle = color || '#DC2626';
+        ctx.lineWidth = 1.8;
+        if (typeof ctx.lineCap !== 'undefined') ctx.lineCap = 'round';
+        ctx.beginPath();
+        var r = sz * 0.35;
+        ctx.moveTo(cx - r, cy - r);
+        ctx.lineTo(cx + r, cy + r);
+        ctx.moveTo(cx + r, cy - r);
+        ctx.lineTo(cx - r, cy + r);
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawCanvasIconSkip(ctx, cx, cy, sz, color) {
+        ctx.save();
+        ctx.strokeStyle = color || '#B45309';
+        ctx.lineWidth = 1.8;
+        if (typeof ctx.lineCap !== 'undefined') ctx.lineCap = 'round';
+        if (typeof ctx.lineJoin !== 'undefined') ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx - (sz * 0.25), cy - (sz * 0.35));
+        ctx.lineTo(cx + (sz * 0.05), cy);
+        ctx.lineTo(cx - (sz * 0.25), cy + (sz * 0.35));
+        ctx.moveTo(cx + (sz * 0.1), cy - (sz * 0.35));
+        ctx.lineTo(cx + (sz * 0.4), cy);
+        ctx.lineTo(cx + (sz * 0.1), cy + (sz * 0.35));
+        ctx.stroke();
+        ctx.restore();
+    }
+
+    function drawCanvasIconWarning(ctx, cx, cy, sz, color) {
+        ctx.save();
+        ctx.strokeStyle = color || '#D97706';
+        ctx.lineWidth = 1.6;
+        if (typeof ctx.lineCap !== 'undefined') ctx.lineCap = 'round';
+        if (typeof ctx.lineJoin !== 'undefined') ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - (sz * 0.45));
+        ctx.lineTo(cx + (sz * 0.45), cy + (sz * 0.35));
+        ctx.lineTo(cx - (sz * 0.45), cy + (sz * 0.35));
+        ctx.closePath();
+        ctx.stroke();
+        ctx.fillStyle = color || '#D97706';
+        ctx.beginPath();
+        ctx.arc(cx, cy + (sz * 0.18), sz * 0.07, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillRect(cx - 0.9, cy - (sz * 0.18), 1.8, sz * 0.24);
+        ctx.restore();
+    }
+
+    function drawPillBadge(ctx, cx, cy, text, bg, border, textCol, iconType) {
+        ctx.save();
+        ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+        var txtW = 60;
+        try {
+            txtW = (ctx.measureText && ctx.measureText(text) ? ctx.measureText(text).width : (text.length * 7)) || 60;
+        } catch (eM) {}
+        var iconOffset = iconType ? 14 : 0;
+        var pillW = Math.max(68, txtW + iconOffset + 16);
+        var pillH = 22;
+        var pillX = Math.round(cx - (pillW / 2));
+        var pillY = Math.round(cy - (pillH / 2));
+
+        ctx.fillStyle = bg;
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 1;
+        drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 11, true, true);
+
+        if (iconType === 'check') {
+            drawCanvasIconCheck(ctx, pillX + pillW - 12, cy, 11, textCol);
+        } else if (iconType === 'cross' || iconType === 'fail') {
+            drawCanvasIconCross(ctx, pillX + pillW - 12, cy, 10, textCol);
+        } else if (iconType === 'skip') {
+            drawCanvasIconSkip(ctx, pillX + pillW - 12, cy, 11, textCol);
+        } else if (iconType === 'warning') {
+            drawCanvasIconWarning(ctx, pillX + pillW - 12, cy, 11, textCol);
+        }
+
+        ctx.textAlign = iconType ? 'right' : 'center';
+        ctx.fillStyle = textCol;
+        var textX = iconType ? (pillX + pillW - 18) : cx;
+        ctx.fillText(text, textX, cy + 4);
+        ctx.restore();
+    }
+
+    function getTaskBadgePill(isDone, hasSubStepsSkipped, isSkip, isPart, tk, hasSecurityFreeze, rIdx, freezeDoneCount, tkEarned) {
+        if (hasSecurityFreeze && (rIdx >= freezeDoneCount || tkEarned === 0)) {
+            return { label: 'ملغاة أمنياً', bg: '#FEE2E2', border: '#FECACA', text: '#DC2626', icon: 'cross' };
+        } else if (isDone && !hasSubStepsSkipped) {
+            return { label: 'مكتملة', bg: '#DCFCE7', border: '#86EFAC', text: '#15803D', icon: 'check' };
+        } else if (hasSubStepsSkipped && tk.doneStepsCount > 0) {
+            return { label: 'تخطي جزئي', bg: '#FFFBEB', border: '#FCD34D', text: '#B45309', icon: 'skip' };
+        } else if (isSkip || (hasSubStepsSkipped && tk.doneStepsCount === 0)) {
+            return { label: hasSubStepsSkipped ? 'تخطي المراحل' : 'تم تخطيها', bg: '#F1F5F9', border: '#CBD5E1', text: '#64748B', icon: 'skip' };
+        } else if (isPart) {
+            return { label: 'منجزة جزئياً', bg: '#FEF3C7', border: '#FDE68A', text: '#B45309', icon: 'warning' };
+        } else {
+            return { label: 'غير منجزة', bg: '#FEE2E2', border: '#FECACA', text: '#DC2626', icon: 'cross' };
+        }
+    }
+
+    function getQuizBadgePill(isQuizSkippedAll, isQuizSkippedCurrent, isQuizOptedOut, qEarned, qMax, qRes, qAttempts, isSkip, hasSecurityFreeze, rIdx, freezeDoneCount) {
+        if (isQuizSkippedAll) {
+            return { label: 'تم التخطي (الكل)', bg: '#FFFBEB', border: '#FCD34D', text: '#B45309', icon: 'skip' };
+        } else if (isQuizSkippedCurrent) {
+            return { label: 'تم التخطي', bg: '#FFFBEB', border: '#FCD34D', text: '#B45309', icon: 'skip' };
+        } else if (isQuizOptedOut) {
+            return { label: 'معطّل', bg: '#FEE2E2', border: '#FECACA', text: '#DC2626', icon: 'cross' };
+        } else if (qEarned === qMax) {
+            return { label: 'إجابة صحيحة', bg: '#DCFCE7', border: '#86EFAC', text: '#15803D', icon: 'check' };
+        } else if (qEarned > 0) {
+            return { label: 'صحيحة بعد محاولات', bg: '#FEF3C7', border: '#FDE68A', text: '#B45309', icon: 'warning' };
+        } else if (qRes && (qAttempts >= 3 || qEarned === 0)) {
+            return { label: 'استنفاد محاولات', bg: '#FEE2E2', border: '#FECACA', text: '#DC2626', icon: 'cross' };
+        } else if (isSkip) {
+            return { label: 'تم تخطيه', bg: '#F1F5F9', border: '#CBD5E1', text: '#64748B', icon: 'skip' };
+        } else if (hasSecurityFreeze && (rIdx >= freezeDoneCount || qEarned === 0)) {
+            return { label: 'ملغاة أمنياً', bg: '#FEE2E2', border: '#FECACA', text: '#DC2626', icon: 'cross' };
+        } else {
+            return { label: 'في الانتظار', bg: '#F1F5F9', border: '#CBD5E1', text: '#64748B', icon: null };
+        }
+    }
+
     function generateReportPdfUint8() {
         try {
             if (global.Win11Assessment && typeof global.Win11Assessment.evaluate === 'function') {
@@ -2136,13 +2307,13 @@
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, 1240, 1754);
 
-            // Double border
+            // Double border with smooth rounded corners
             ctx.lineWidth = 4;
             ctx.strokeStyle = '#1E3A8A';
-            ctx.strokeRect(40, 40, 1160, 1674);
+            drawRoundedRect(ctx, 40, 40, 1160, 1674, 8, false, true);
             ctx.lineWidth = 1;
             ctx.strokeStyle = '#94A3B8';
-            ctx.strokeRect(46, 46, 1148, 1662);
+            drawRoundedRect(ctx, 46, 46, 1148, 1662, 6, false, true);
 
             var cfg = (global.Win11Assessment && global.Win11Assessment.getConfig) ? global.Win11Assessment.getConfig() : {};
             var stu = (global.Win11Assessment && global.Win11Assessment.getStudent) ? global.Win11Assessment.getStudent() : {};
@@ -2302,10 +2473,9 @@
 
             // Main Title Banner (Y = 170..220)
             ctx.fillStyle = '#F8FAFC';
-            ctx.fillRect(80, 170, 1080, 50);
-            ctx.lineWidth = 1.5;
             ctx.strokeStyle = '#CBD5E1';
-            ctx.strokeRect(80, 170, 1080, 50);
+            ctx.lineWidth = 1.5;
+            drawRoundedRect(ctx, 80, 170, 1080, 50, 8, true, true);
 
             ctx.textAlign = 'center';
             ctx.fillStyle = '#1E3A8A';
@@ -2324,10 +2494,9 @@
 
             // Score Card (Right: 630..1160, W = 530)
             ctx.fillStyle = isPassed ? '#F0FDF4' : '#FFFBEB';
-            ctx.fillRect(630, curY, 530, cardH);
             ctx.strokeStyle = isPassed ? '#16A34A' : '#D97706';
             ctx.lineWidth = 2;
-            ctx.strokeRect(630, curY, 530, cardH);
+            drawRoundedRect(ctx, 630, curY, 530, cardH, 8, true, true);
 
             ctx.textAlign = 'center';
             ctx.font = 'bold 13px "Segoe UI", Tahoma, sans-serif';
@@ -2377,10 +2546,9 @@
                     : ('⌛ جلسة قيد الإنجاز (' + doneTasksCount + ' / ' + enabledTasks.length + ' مهام — ' + completionPct + '%)'));
 
             ctx.fillStyle = durBg;
-            ctx.fillRect(80, curY, 530, cardH);
             ctx.strokeStyle = durBorder;
             ctx.lineWidth = 2;
-            ctx.strokeRect(80, curY, 530, cardH);
+            drawRoundedRect(ctx, 80, curY, 530, cardH, 8, true, true);
 
             ctx.font = 'bold 13px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = durTextCol;
@@ -2404,13 +2572,12 @@
             // ==========================================
             // Section Title Bar
             ctx.fillStyle = '#F1F5F9';
-            ctx.fillRect(80, curY, 1080, 26);
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 1;
-            ctx.strokeRect(80, curY, 1080, 26);
+            drawRoundedRect(ctx, 80, curY, 1080, 26, 6, true, true);
 
             ctx.fillStyle = '#1E3A8A';
-            ctx.fillRect(1156, curY, 4, 26);
+            drawRoundedRect(ctx, 1154, curY, 6, 26, 3, true, false);
 
             ctx.font = 'bold 14px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#1E3A8A';
@@ -2428,10 +2595,9 @@
             var secAInnerH = Math.max(142, 44 + (numParticipants * 28) + 20);
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(80, secAY, 1080, secAInnerH);
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 1;
-            ctx.strokeRect(80, secAY, 1080, secAInnerH);
+            drawRoundedRect(ctx, 80, secAY, 1080, secAInnerH, 8, true, true);
 
             // Vertical divider between right (Participants) and left (Session Metadata)
             ctx.beginPath();
@@ -2450,10 +2616,9 @@
             // Table Header Bar for Participants
             var tblHdrY = secAY + 26;
             ctx.fillStyle = '#F1F5F9';
-            ctx.fillRect(635, tblHdrY, 510, 24);
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 1;
-            ctx.strokeRect(635, tblHdrY, 510, 24);
+            drawRoundedRect(ctx, 635, tblHdrY, 510, 24, 4, true, true);
 
             ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#475569';
@@ -2468,9 +2633,8 @@
                     var part = stu.participants[pi];
                     var py = tblHdrY + 24 + (pi * 28);
                     ctx.fillStyle = (pi % 2 === 0) ? '#FFFFFF' : '#F8FAFC';
-                    ctx.fillRect(635, py, 510, 28);
                     ctx.strokeStyle = '#E2E8F0';
-                    ctx.strokeRect(635, py, 510, 28);
+                    drawRoundedRect(ctx, 635, py, 510, 28, 4, true, true);
 
                     ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
                     ctx.fillStyle = '#1E3A8A';
@@ -2489,9 +2653,8 @@
             } else {
                 var singleRowY = tblHdrY + 24;
                 ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(635, singleRowY, 510, 28);
                 ctx.strokeStyle = '#E2E8F0';
-                ctx.strokeRect(635, singleRowY, 510, 28);
+                drawRoundedRect(ctx, 635, singleRowY, 510, 28, 4, true, true);
 
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#1E3A8A';
@@ -2547,36 +2710,35 @@
             // 4. SECTION B: TABLE HEADER & ROWS
             // ==========================================
             ctx.fillStyle = '#1E3A8A';
-            ctx.fillRect(80, curY, 1080, 28);
+            drawRoundedRect(ctx, 80, curY, 1080, 28, 6, true, false);
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 14px "Segoe UI", Tahoma, sans-serif';
             ctx.textAlign = 'right';
             ctx.fillText('القسم (ب): جدول التفصيل الدقيق للمهام العملية والأسئلة التقويمية', 1140, curY + 19);
-            curY += 28;
+            curY += 28 + 2;
 
             // Column Headers
             ctx.fillStyle = '#F1F5F9';
-            ctx.fillRect(80, curY, 1080, 32);
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 1;
-            ctx.strokeRect(80, curY, 1080, 32);
+            drawRoundedRect(ctx, 80, curY, 1080, 32, 4, true, true);
 
             ctx.fillStyle = '#334155';
             ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
 
             ctx.textAlign = 'center';
-            ctx.fillText('#', 1137, curY + 21); // col 0: 1115..1160
+            ctx.fillText('#', 1142, curY + 21); // col 0: 1125..1160
             ctx.textAlign = 'right';
-            ctx.fillText('المهمة التطبيقية أو السؤال التقويمي', 1100, curY + 21); // col 1: 765..1115
+            ctx.fillText('المهمة التطبيقية أو السؤال التقويمي', 1115, curY + 21); // col 1: 830..1125
             ctx.textAlign = 'center';
-            ctx.fillText('النوع', 717, curY + 21); // col 2: 670..765
-            ctx.fillText('الحالة', 615, curY + 21); // col 3: 560..670
-            ctx.fillText('المحاولات', 525, curY + 21); // col 4: 490..560
-            ctx.fillText('النقطة الكاملة', 450, curY + 21); // col 5: 410..490
-            ctx.fillText('الممنوحة', 370, curY + 21); // col 6: 330..410
-            ctx.fillText('الضائع', 295, curY + 21); // col 7: 260..330
+            ctx.fillText('النوع', 787, curY + 21); // col 2: 745..830
+            ctx.fillText('الحالة', 690, curY + 21); // col 3: 635..745
+            ctx.fillText('المحاولات', 607, curY + 21); // col 4: 580..635
+            ctx.fillText('النقطة الكاملة', 545, curY + 21); // col 5: 510..580
+            ctx.fillText('الممنوحة', 475, curY + 21); // col 6: 440..510
+            ctx.fillText('الضائع', 405, curY + 21); // col 7: 370..440
             ctx.textAlign = 'right';
-            ctx.fillText('الملاحظات وتفاصيل الإنجاز', 250, curY + 21); // col 8: 80..260
+            ctx.fillText('الملاحظات وتفاصيل الإنجاز', 360, curY + 21); // col 8: 80..370
             curY += 32;
 
             var totalDeductionsInTable = 0;
@@ -2593,85 +2755,13 @@
                 var tkDeduct = Number((tkMax - tkEarned).toFixed(2));
                 if (tkDeduct > 0) totalDeductionsInTable += tkDeduct;
 
-                var rowBg = (rIdx % 2 === 0) ? '#FFFFFF' : '#F8FAFC';
-                ctx.fillStyle = rowBg;
-                ctx.fillRect(80, curY, 1080, 32);
-                ctx.strokeStyle = '#E2E8F0';
-                ctx.lineWidth = 1;
-                ctx.strokeRect(80, curY, 1080, 32);
-
-                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#64748B';
-                ctx.fillText(String(rIdx + 1), 1137, curY + 21);
-
-                ctx.textAlign = 'right';
-                ctx.fillStyle = '#0F172A';
-                ctx.font = 'bold 13px "Segoe UI", Tahoma, sans-serif';
-                var tkTitle = tk.titleAr || ('مهمة ' + (rIdx + 1));
-                if (tkTitle.length > 55) tkTitle = tkTitle.substring(0, 53) + '...';
-                ctx.fillText(tkTitle, 1100, curY + 21);
-
-                // Type Badge: مهمة عملية
-                ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.fillStyle = '#0369A1';
-                ctx.fillText('مهمة عملية', 717, curY + 21);
-
                 var hasSubStepsSkipped = !!(tk.skippedStepsCount && tk.skippedStepsCount > 0);
                 var skippedSubList = (tk.subSteps || []).filter(function (s) { return s.skipped; });
 
-                // Status Badge
-                ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
-                if (hasSecurityFreeze && (rIdx >= freezeDoneCount || tkEarned === 0)) {
-                    ctx.fillStyle = '#DC2626';
-                    ctx.fillText('ملغاة أمنياً', 615, curY + 21);
-                } else if (isDone && !hasSubStepsSkipped) {
-                    ctx.fillStyle = '#15803D';
-                    ctx.fillText('مكتملة', 615, curY + 21);
-                } else if (hasSubStepsSkipped && tk.doneStepsCount > 0) {
-                    ctx.fillStyle = '#D97706';
-                    ctx.fillText('تخطي جزئي', 615, curY + 21);
-                } else if (isSkip || (hasSubStepsSkipped && tk.doneStepsCount === 0)) {
-                    ctx.fillStyle = '#64748B';
-                    ctx.fillText(hasSubStepsSkipped ? 'تخطي المراحل' : 'تم تخطيها', 615, curY + 21);
-                } else if (isPart) {
-                    ctx.fillStyle = '#B45309';
-                    ctx.fillText('منجزة جزئياً', 615, curY + 21);
-                } else {
-                    ctx.fillStyle = '#DC2626';
-                    ctx.fillText('غير منجزة', 615, curY + 21);
-                }
-
-                // Attempts
-                ctx.fillStyle = '#334155';
+                var tkTitle = tk.titleAr || ('مهمة ' + (rIdx + 1));
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                ctx.fillText(isDone ? '1' : '-', 525, curY + 21);
+                var titleLines = wrapCanvasText(ctx, tkTitle, 275);
 
-                // Max Weight
-                ctx.fillText(tkMax.toFixed(2), 450, curY + 21);
-
-                // Earned
-                ctx.fillStyle = '#1E3A8A';
-                ctx.fillText(tkEarned.toFixed(2), 370, curY + 21);
-
-                // Deduct
-                if (tkDeduct > 0) {
-                    ctx.fillStyle = '#DC2626';
-                    ctx.fillText('-' + tkDeduct.toFixed(2), 295, curY + 21);
-                } else {
-                    ctx.fillStyle = '#64748B';
-                    ctx.fillText('0.00', 295, curY + 21);
-                }
-
-                // Notes (Strictly clipped to cell)
-                ctx.save();
-                ctx.beginPath();
-                ctx.rect(80, curY, 175, 32);
-                ctx.clip();
-                ctx.textAlign = 'right';
-                ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
-                ctx.fillStyle = hasSubStepsSkipped ? '#B45309' : '#475569';
                 var rNote = '';
                 if (hasSecurityFreeze && !isDone && (rIdx >= freezeDoneCount || tkEarned === 0)) {
                     rNote = 'ملغاة أمنياً — تجميد عند ' + freezeProgressPct + '%.';
@@ -2689,10 +2779,75 @@
                 } else {
                     rNote = 'لم يتم استيفاء الخطوات العملية.';
                 }
-                ctx.fillText(rNote, 250, curY + 21);
+
+                ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                var noteLines = wrapCanvasText(ctx, rNote, 270);
+                var maxLines = Math.max(titleLines.length, noteLines.length, 1);
+                var rowH = Math.max(34, maxLines * 16 + 14);
+
+                var rowBg = (rIdx % 2 === 0) ? '#FFFFFF' : '#F8FAFC';
+                ctx.fillStyle = rowBg;
+                ctx.strokeStyle = '#E2E8F0';
+                ctx.lineWidth = 1;
+                drawRoundedRect(ctx, 80, curY, 1080, rowH, 3, true, true);
+
+                // Col 0: # (Top Aligned)
+                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillStyle = '#64748B';
+                ctx.fillText(String(rIdx + 1), 1142, curY + 20);
+
+                // Col 1: Task Title (Top Aligned, Multi-line)
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#0F172A';
+                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                for (var tl = 0; tl < titleLines.length; tl++) {
+                    ctx.fillText(titleLines[tl], 1115, curY + 20 + (tl * 16));
+                }
+
+                // Col 2: Type Badge (Top Aligned Pill Badge)
+                drawPillBadge(ctx, 787, curY + 16, 'مهمة عملية', '#E0F2FE', '#BAE6FD', '#0369A1', null);
+
+                // Col 3: Status Badge (Top Aligned Pill Badge with embedded offline icon)
+                var taskPill = getTaskBadgePill(isDone, hasSubStepsSkipped, isSkip, isPart, tk, hasSecurityFreeze, rIdx, freezeDoneCount, tkEarned);
+                drawPillBadge(ctx, 690, curY + 16, taskPill.label, taskPill.bg, taskPill.border, taskPill.text, taskPill.icon);
+
+                // Col 4: Attempts (Top Aligned)
+                ctx.fillStyle = '#334155';
+                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(isDone ? '1' : '-', 607, curY + 20);
+
+                // Col 5: Max Points (Top Aligned)
+                ctx.fillText(tkMax.toFixed(2), 545, curY + 20);
+
+                // Col 6: Earned Points (Top Aligned)
+                ctx.fillStyle = '#1E3A8A';
+                ctx.fillText(tkEarned.toFixed(2), 475, curY + 20);
+
+                // Col 7: Deductions / Lost Points (Top Aligned)
+                if (tkDeduct > 0) {
+                    ctx.fillStyle = '#DC2626';
+                    ctx.fillText('-' + tkDeduct.toFixed(2), 405, curY + 20);
+                } else {
+                    ctx.fillStyle = '#64748B';
+                    ctx.fillText('0.00', 405, curY + 20);
+                }
+
+                // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width)
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(80, curY, 290, rowH);
+                ctx.clip();
+                ctx.textAlign = 'right';
+                ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillStyle = hasSubStepsSkipped ? '#B45309' : '#475569';
+                for (var nl = 0; nl < noteLines.length; nl++) {
+                    ctx.fillText(noteLines[nl], 360, curY + 20 + (nl * 16));
+                }
                 ctx.restore();
 
-                curY += 32;
+                curY += rowH;
 
                 // Quiz Row (if applicable)
                 var isTaskQuizDisabled = Array.isArray(cfg.quiz_disabled_tasks) && cfg.quiz_disabled_tasks.indexOf(tk.id) !== -1;
@@ -2719,187 +2874,189 @@
                         if (qDeduct > 0) totalDeductionsInTable += qDeduct;
                     }
 
-                    ctx.fillStyle = '#FAFAFA';
-                    ctx.fillRect(80, curY, 1080, 28);
-                    ctx.strokeStyle = '#E2E8F0';
-                    ctx.strokeRect(80, curY, 1080, 28);
-
-                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                    ctx.textAlign = 'center';
-                    ctx.fillStyle = '#7C3AED';
-                    ctx.fillText('س' + (rIdx + 1), 1137, curY + 19);
-
-                    ctx.textAlign = 'right';
-                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                    ctx.fillStyle = '#334155';
                     var qTitle = (qRes && qRes.questionTitle) ? qRes.questionTitle : ('سؤال تقويمي للمهمة ' + (rIdx + 1));
-                    if (qTitle.length > 42) qTitle = qTitle.substring(0, 40) + '...';
-                    ctx.fillText(qTitle, 1100, curY + 19);
+                    ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
+                    var qTitleLines = wrapCanvasText(ctx, qTitle, 275);
 
-                    ctx.textAlign = 'center';
-                    ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
-                    ctx.fillStyle = '#6D28D9';
-                    ctx.fillText('سؤال تقويمي', 717, curY + 19);
-
-                    // Quiz Status
-                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                    if (isQuizSkippedAll) {
-                        ctx.fillStyle = '#D97706';
-                        ctx.fillText('تم التخطي (الكل)', 615, curY + 19);
-                    } else if (isQuizSkippedCurrent) {
-                        ctx.fillStyle = '#D97706';
-                        ctx.fillText('تم التخطي', 615, curY + 19);
-                    } else if (isQuizOptedOut) {
-                        ctx.fillStyle = '#DC2626';
-                        ctx.fillText('معطّل', 615, curY + 19);
-                    } else if (qEarned === qMax) {
-                        ctx.fillStyle = '#15803D';
-                        ctx.fillText('إجابة صحيحة', 615, curY + 19);
-                    } else if (qEarned > 0) {
-                        ctx.fillStyle = '#B45309';
-                        ctx.fillText('صحيحة بعد محاولات', 615, curY + 19);
-                    } else if (qRes && (qAttempts >= 3 || qEarned === 0)) {
-                        ctx.fillStyle = '#DC2626';
-                        ctx.fillText('استنفاد محاولات', 615, curY + 19);
-                    } else if (isSkip) {
-                        ctx.fillStyle = '#64748B';
-                        ctx.fillText('تم تخطيه', 615, curY + 19);
-                    } else if (hasSecurityFreeze && (rIdx >= freezeDoneCount || qEarned === 0)) {
-                        ctx.fillStyle = '#DC2626';
-                        ctx.fillText('ملغاة أمنياً', 615, curY + 19);
-                    } else {
-                        ctx.fillStyle = '#64748B';
-                        ctx.fillText('في الانتظار', 615, curY + 19);
-                    }
-
-                    // Attempts
-                    ctx.fillStyle = '#475569';
-                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
-                    var attText = isQuizSkippedAll ? '-' : (isQuizOptedOut ? '-' : (qRes ? String(qAttempts || 1) : '-'));
-                    ctx.fillText(attText, 525, curY + 19);
-
-                    // Max
-                    ctx.fillText(qMax.toFixed(2), 450, curY + 19);
-
-                    // Earned
-                    ctx.fillStyle = '#6D28D9';
-                    ctx.fillText(qEarned.toFixed(2), 370, curY + 19);
-
-                    // Deduct
-                    if (qDeduct > 0) {
-                        ctx.fillStyle = '#DC2626';
-                        ctx.fillText('-' + qDeduct.toFixed(2), 295, curY + 19);
-                    } else {
-                        ctx.fillStyle = '#64748B';
-                        ctx.fillText('0.00', 295, curY + 19);
-                    }
-
-                    // Notes (Strictly clipped to cell)
-                    ctx.save();
-                    ctx.beginPath();
-                    ctx.rect(80, curY, 175, 28);
-                    ctx.clip();
-                    ctx.textAlign = 'right';
-                    ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
-                    ctx.fillStyle = '#64748B';
                     var qNote = '';
                     if (hasSecurityFreeze && (rIdx >= freezeDoneCount || qEarned === 0)) {
                         qNote = 'ملغاة أمنياً إثر تجميد الجلسة.';
                     } else if (isQuizSkippedAll) {
-                        qNote = 'تخطي كل الأسئلة (-' + qMax.toFixed(2) + ' ن)';
+                        qNote = 'تخطي كل الأسئلة بطلب التلميذ (-' + qMax.toFixed(2) + ' ن)';
                     } else if (isQuizSkippedCurrent) {
-                        qNote = 'تخطي هذا السؤال (-' + qMax.toFixed(2) + ' ن)';
+                        qNote = 'تخطي هذا السؤال بطلب التلميذ (-' + qMax.toFixed(2) + ' ن)';
                     } else if (isQuizOptedOut) {
                         qNote = 'معطل بطلب التلميذ (-' + qMax.toFixed(2) + ' ن)';
                     } else if (qAttempts === 1) {
-                        qNote = 'إجابة صحيحة محاولة 1 (100%)';
+                        qNote = 'إجابة صحيحة من المحاولة الأولى (100%)';
                     } else if (qAttempts === 2) {
-                        qNote = 'إجابة صحيحة محاولة 2 (50%)';
+                        qNote = 'إجابة صحيحة من المحاولة الثانية (50%)';
                     } else {
-                        qNote = 'استنفاد المحاولات (0%)';
+                        qNote = 'استنفاد المحاولات دون إجابة صحيحة (0%)';
                     }
-                    ctx.fillText(qNote, 250, curY + 19);
+
+                    ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                    var qNoteLines = wrapCanvasText(ctx, qNote, 270);
+                    var qMaxLines = Math.max(qTitleLines.length, qNoteLines.length, 1);
+                    var qRowH = Math.max(30, qMaxLines * 16 + 12);
+
+                    ctx.fillStyle = '#FAFAFA';
+                    ctx.strokeStyle = '#E2E8F0';
+                    ctx.lineWidth = 1;
+                    drawRoundedRect(ctx, 80, curY, 1080, qRowH, 3, true, true);
+
+                    // Col 0: # (Top Aligned)
+                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillStyle = '#7C3AED';
+                    ctx.fillText('س' + (rIdx + 1), 1142, curY + 19);
+
+                    // Col 1: Question Title (Top Aligned, Multi-line)
+                    ctx.textAlign = 'right';
+                    ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
+                    ctx.fillStyle = '#334155';
+                    for (var qtl = 0; qtl < qTitleLines.length; qtl++) {
+                        ctx.fillText(qTitleLines[qtl], 1115, curY + 19 + (qtl * 16));
+                    }
+
+                    // Col 2: Type Badge (Top Aligned Pill Badge)
+                    drawPillBadge(ctx, 787, curY + 15, 'سؤال تقويمي', '#EDE9FE', '#DDD6FE', '#6D28D9', null);
+
+                    // Col 3: Status Badge (Top Aligned Pill Badge)
+                    var qPill = getQuizBadgePill(isQuizSkippedAll, isQuizSkippedCurrent, isQuizOptedOut, qEarned, qMax, qRes, qAttempts, isSkip, hasSecurityFreeze, rIdx, freezeDoneCount);
+                    drawPillBadge(ctx, 690, curY + 15, qPill.label, qPill.bg, qPill.border, qPill.text, qPill.icon);
+
+                    // Col 4: Attempts (Top Aligned)
+                    ctx.fillStyle = '#475569';
+                    ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                    ctx.textAlign = 'center';
+                    var attText = isQuizSkippedAll ? '-' : (isQuizOptedOut ? '-' : (qRes ? String(qAttempts || 1) : '-'));
+                    ctx.fillText(attText, 607, curY + 19);
+
+                    // Col 5: Max (Top Aligned)
+                    ctx.fillText(qMax.toFixed(2), 545, curY + 19);
+
+                    // Col 6: Earned (Top Aligned)
+                    ctx.fillStyle = '#6D28D9';
+                    ctx.fillText(qEarned.toFixed(2), 475, curY + 19);
+
+                    // Col 7: Deduct (Top Aligned)
+                    if (qDeduct > 0) {
+                        ctx.fillStyle = '#DC2626';
+                        ctx.fillText('-' + qDeduct.toFixed(2), 405, curY + 19);
+                    } else {
+                        ctx.fillStyle = '#64748B';
+                        ctx.fillText('0.00', 405, curY + 19);
+                    }
+
+                    // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width)
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.rect(80, curY, 290, qRowH);
+                    ctx.clip();
+                    ctx.textAlign = 'right';
+                    ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
+                    ctx.fillStyle = '#64748B';
+                    for (var qnl = 0; qnl < qNoteLines.length; qnl++) {
+                        ctx.fillText(qNoteLines[qnl], 360, curY + 19 + (qnl * 16));
+                    }
                     ctx.restore();
 
-                    curY += 28;
+                    curY += qRowH;
                 }
             }
 
             // Totals Footer Row 1: Balanced Performance Points (الكاملة - الضائع = الممنوحة)
             var totalLostPoints = Number(Math.max(0, grandTotalMax - grandTotalEarned).toFixed(2));
+            var totNote = 'استيفاء ' + grandTotalEarned.toFixed(2) + ' من ' + grandTotalMax.toFixed(2) + ' ن (الضائع: -' + totalLostPoints.toFixed(2) + ')';
+            ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
+            var totNoteLines = wrapCanvasText(ctx, totNote, 270);
+            var fRowH = Math.max(34, totNoteLines.length * 16 + 14);
+
             ctx.fillStyle = '#F1F5F9';
-            ctx.fillRect(80, curY, 1080, 32);
             ctx.strokeStyle = '#94A3B8';
             ctx.lineWidth = 1.5;
-            ctx.strokeRect(80, curY, 1080, 32);
+            drawRoundedRect(ctx, 80, curY, 1080, fRowH, 4, true, true);
 
             ctx.textAlign = 'right';
             ctx.font = 'bold 13px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#0F172A';
-            ctx.fillText('المجموع الكلي لنقاط الأداء (المهام والأسئلة):', 1100, curY + 21);
+            ctx.fillText('المجموع الكلي لنقاط الأداء (المهام والأسئلة):', 1115, curY + 21);
 
             ctx.textAlign = 'center';
             ctx.font = 'bold 13.5px "Segoe UI", Tahoma, sans-serif';
-            ctx.fillText(grandTotalMax.toFixed(2), 450, curY + 21);
+            ctx.fillText(grandTotalMax.toFixed(2), 545, curY + 21);
 
             ctx.fillStyle = '#1E3A8A';
-            ctx.fillText(grandTotalEarned.toFixed(2), 370, curY + 21);
+            ctx.fillText(grandTotalEarned.toFixed(2), 475, curY + 21);
 
             ctx.fillStyle = '#DC2626';
-            ctx.fillText('-' + totalLostPoints.toFixed(2), 295, curY + 21);
+            ctx.fillText('-' + totalLostPoints.toFixed(2), 405, curY + 21);
 
-            // Col 8 Notes: Strictly clipped to 175px (NEVER crosses left border)
+            // Col 8 Notes: Wrapped and clipped to 290px
             ctx.save();
             ctx.beginPath();
-            ctx.rect(80, curY, 175, 32);
+            ctx.rect(80, curY, 290, fRowH);
             ctx.clip();
             ctx.textAlign = 'right';
-            ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
+            ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#475569';
-            var totNote = 'استيفاء ' + grandTotalEarned.toFixed(2) + ' من ' + grandTotalMax.toFixed(2) + ' ن (الضائع: -' + totalLostPoints.toFixed(2) + ')';
-            ctx.fillText(totNote, 250, curY + 21);
+            for (var fnl = 0; fnl < totNoteLines.length; fnl++) {
+                ctx.fillText(totNoteLines[fnl], 360, curY + 21 + (fnl * 16));
+            }
             ctx.restore();
-            curY += 32;
+            curY += fRowH;
 
             // Direct Penalties Row on Canvas if pen > 0
             if (pen > 0 && cfg.show_penalties !== false) {
+                var penNote = 'خصم جزائي مباشر (انظر الخطوة 5 بالقسم ج)';
+                ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
+                var penNoteLines = wrapCanvasText(ctx, penNote, 270);
+                var penRowH = Math.max(30, penNoteLines.length * 16 + 12);
+
                 ctx.fillStyle = '#FFF5F5';
-                ctx.fillRect(80, curY, 1080, 28);
                 ctx.strokeStyle = '#FECACA';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(80, curY, 1080, 28);
+                drawRoundedRect(ctx, 80, curY, 1080, penRowH, 4, true, true);
 
                 ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
                 ctx.textAlign = 'center';
                 ctx.fillStyle = '#DC2626';
-                ctx.fillText('-', 1137, curY + 19);
+                ctx.fillText('-', 1142, curY + 19);
 
                 ctx.textAlign = 'right';
-                ctx.fillText('خصومات عامة (مخالفة تسلسل المهام — خصم مباشر من 20)', 1100, curY + 19);
+                ctx.fillText('خصومات عامة (مخالفة تسلسل المهام — خصم مباشر من 20)', 1115, curY + 19);
+
+                drawPillBadge(ctx, 787, curY + 15, 'خصم جزائي', '#FEE2E2', '#FECACA', '#DC2626', 'warning');
+                drawPillBadge(ctx, 690, curY + 15, 'خصم من الرصيد', '#FEE2E2', '#FECACA', '#B91C1C', null);
 
                 ctx.textAlign = 'center';
-                ctx.fillText('خصم جزائي', 717, curY + 19);
-                ctx.fillText('خصم من الرصيد', 615, curY + 19);
-                ctx.fillText('-', 525, curY + 19);
-                ctx.font = 'bold 10px "Segoe UI", Tahoma, sans-serif';
-                ctx.fillStyle = '#64748B';
-                ctx.fillText('(من رصيد 20)', 450, curY + 19);
-                ctx.fillText('-', 370, curY + 19);
-                ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
-                ctx.fillStyle = '#DC2626';
-                ctx.fillText('-' + pen.toFixed(2), 295, curY + 19);
+                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillStyle = '#475569';
+                ctx.fillText('-', 607, curY + 19);
 
-                // Col 8: Strictly clipped to 175px
+                ctx.font = 'bold 10.5px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillStyle = '#64748B';
+                ctx.fillText('(من رصيد 20)', 545, curY + 19);
+                ctx.fillText('-', 475, curY + 19);
+
+                ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
+                ctx.fillStyle = '#DC2626';
+                ctx.fillText('-' + pen.toFixed(2), 405, curY + 19);
+
+                // Col 8: Clipped to 290px
                 ctx.save();
                 ctx.beginPath();
-                ctx.rect(80, curY, 175, 28);
+                ctx.rect(80, curY, 290, penRowH);
                 ctx.clip();
                 ctx.textAlign = 'right';
                 ctx.font = 'bold 11px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#B91C1C';
-                ctx.fillText('خصم جزائي مباشر (انظر الخطوة 5)', 250, curY + 19);
+                for (var pnl = 0; pnl < penNoteLines.length; pnl++) {
+                    ctx.fillText(penNoteLines[pnl], 360, curY + 19 + (pnl * 16));
+                }
                 ctx.restore();
-                curY += 28;
+                curY += penRowH;
             }
             curY += 12;
 
@@ -2907,7 +3064,7 @@
             // 5 & 6. SECTION C: DEDUCTIONS METHODOLOGY & FINAL RESULT CALCULATION
             // ==========================================
             ctx.fillStyle = '#1E3A8A';
-            ctx.fillRect(80, curY, 1080, 28);
+            drawRoundedRect(ctx, 80, curY, 1080, 28, 6, true, false);
             ctx.fillStyle = '#FFFFFF';
             ctx.font = 'bold 14px "Segoe UI", Tahoma, sans-serif';
             ctx.textAlign = 'right';
@@ -2916,12 +3073,11 @@
 
             // 2-Line Calculation Methodology Banner on Canvas
             ctx.fillStyle = '#F8FAFC';
-            ctx.fillRect(80, curY, 1080, 36);
             ctx.strokeStyle = '#CBD5E1';
             ctx.lineWidth = 1;
-            ctx.strokeRect(80, curY, 1080, 36);
+            drawRoundedRect(ctx, 80, curY, 1080, 38, 6, true, true);
             ctx.fillStyle = '#1E3A8A';
-            ctx.fillRect(1156, curY, 4, 36);
+            drawRoundedRect(ctx, 1154, curY, 6, 38, 3, true, false);
 
             ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#1E3A8A';
@@ -2931,8 +3087,8 @@
             ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
             ctx.fillStyle = '#475569';
             var methodLine2 = '2. تطبيق القاعدة الثلاثية (من 20): (' + grandTotalEarned.toFixed(2) + ' ÷ ' + grandTotalMax.toFixed(2) + ') × 20 = ' + baseScoreOutOf20.toFixed(2) + ' من 20 | 3. الخصم الجزائي: ' + (pen > 0 ? (baseScoreOutOf20.toFixed(2) + ' - ' + pen.toFixed(2) + ' = ' + finalScoreStr) : 'لا توجد خصومات جزائية') + ' / 20.00';
-            ctx.fillText(methodLine2, 1140, curY + 30);
-            curY += 42;
+            ctx.fillText(methodLine2, 1140, curY + 31);
+            curY += 44;
 
             // Dedicated Deductions Table on Canvas (Structured 5-Column Table)
             var mList = (global.Win11Assessment && typeof global.Win11Assessment.getMistakes === 'function')
@@ -2942,10 +3098,9 @@
             if (mList && mList.length > 0) {
                 var dHdrY = curY;
                 ctx.fillStyle = '#FEF2F2';
-                ctx.fillRect(80, dHdrY, 1080, 26);
                 ctx.strokeStyle = '#FECACA';
                 ctx.lineWidth = 1.2;
-                ctx.strokeRect(80, dHdrY, 1080, 26);
+                drawRoundedRect(ctx, 80, dHdrY, 1080, 26, 4, true, true);
 
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#991B1B';
@@ -2960,10 +3115,9 @@
                 // 5-Column Header
                 var tblHdrY = curY;
                 ctx.fillStyle = '#F1F5F9';
-                ctx.fillRect(80, tblHdrY, 1080, 26);
                 ctx.strokeStyle = '#CBD5E1';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(80, tblHdrY, 1080, 26);
+                drawRoundedRect(ctx, 80, tblHdrY, 1080, 26, 4, true, true);
 
                 ctx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#334155';
@@ -2982,9 +3136,8 @@
                     var my = curY;
                     var rowH = 26;
                     ctx.fillStyle = (mi % 2 === 0) ? '#FFF5F5' : '#FFFFFF';
-                    ctx.fillRect(80, my, 1080, rowH);
                     ctx.strokeStyle = '#FEE2E2';
-                    ctx.strokeRect(80, my, 1080, rowH);
+                    drawRoundedRect(ctx, 80, my, 1080, rowH, 3, true, true);
 
                     // Col 1 (#): 1120..1160
                     ctx.save();
@@ -3052,10 +3205,9 @@
 
                 // Total deductions footer row
                 ctx.fillStyle = '#FEF2F2';
-                ctx.fillRect(80, curY, 1080, 26);
                 ctx.strokeStyle = '#FECACA';
                 ctx.lineWidth = 1.2;
-                ctx.strokeRect(80, curY, 1080, 26);
+                drawRoundedRect(ctx, 80, curY, 1080, 26, 4, true, true);
 
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#991B1B';
@@ -3069,10 +3221,9 @@
                 curY += 32;
             } else {
                 ctx.fillStyle = '#F0FDF4';
-                ctx.fillRect(80, curY, 1080, 28);
                 ctx.strokeStyle = '#86EFAC';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(80, curY, 1080, 28);
+                drawRoundedRect(ctx, 80, curY, 1080, 28, 4, true, true);
 
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = '#15803D';
@@ -3092,10 +3243,9 @@
             for (var mIdx = 0; mIdx < mathSteps.length; mIdx++) {
                 var ms = mathSteps[mIdx];
                 ctx.fillStyle = ms.bg;
-                ctx.fillRect(80, curY, 1080, 30);
                 ctx.strokeStyle = '#E2E8F0';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(80, curY, 1080, 30);
+                drawRoundedRect(ctx, 80, curY, 1080, 30, 4, true, true);
 
                 ctx.fillStyle = (mIdx === 4 && pen > 0) ? '#DC2626' : '#2563EB';
                 ctx.beginPath();
@@ -3130,10 +3280,9 @@
 
             // Step 6: Final Score
             ctx.fillStyle = '#F0FDF4';
-            ctx.fillRect(80, curY, 1080, 34);
             ctx.strokeStyle = '#16A34A';
             ctx.lineWidth = 1.5;
-            ctx.strokeRect(80, curY, 1080, 34);
+            drawRoundedRect(ctx, 80, curY, 1080, 34, 6, true, true);
 
             ctx.fillStyle = '#16A34A';
             ctx.beginPath();
@@ -3172,13 +3321,12 @@
             if (hasModifications) {
                 curY += 10;
                 ctx.fillStyle = '#FFFBEB';
-                ctx.fillRect(80, curY, 1080, 28);
                 ctx.strokeStyle = '#D97706';
                 ctx.lineWidth = 1.2;
-                ctx.strokeRect(80, curY, 1080, 28);
+                drawRoundedRect(ctx, 80, curY, 1080, 28, 6, true, true);
 
                 ctx.fillStyle = '#D97706';
-                ctx.fillRect(1156, curY, 4, 28);
+                drawRoundedRect(ctx, 1154, curY, 6, 28, 3, true, false);
 
                 ctx.fillStyle = '#92400E';
                 ctx.font = 'bold 12.5px "Segoe UI", Tahoma, sans-serif';
@@ -3192,13 +3340,12 @@
 
                 if (hasSecurityFreeze) {
                     ctx.fillStyle = '#FEF2F2';
-                    ctx.fillRect(80, curY, 1080, 26);
                     ctx.strokeStyle = '#FECACA';
                     ctx.lineWidth = 1;
-                    ctx.strokeRect(80, curY, 1080, 26);
+                    drawRoundedRect(ctx, 80, curY, 1080, 26, 4, true, true);
 
                     ctx.fillStyle = '#DC2626';
-                    ctx.fillRect(1156, curY, 4, 26);
+                    drawRoundedRect(ctx, 1154, curY, 6, 26, 3, true, false);
 
                     ctx.fillStyle = '#991B1B';
                     ctx.font = 'bold 11.5px "Segoe UI", Tahoma, sans-serif';
@@ -3209,10 +3356,9 @@
 
                 // Table Header Row
                 ctx.fillStyle = '#F8FAFC';
-                ctx.fillRect(80, curY, 1080, 26);
                 ctx.strokeStyle = '#CBD5E1';
                 ctx.lineWidth = 1;
-                ctx.strokeRect(80, curY, 1080, 26);
+                drawRoundedRect(ctx, 80, curY, 1080, 26, 4, true, true);
 
                 // Vertical dividers
                 ctx.beginPath();
@@ -3253,9 +3399,9 @@
 
                 var initRowH = Math.max(30, initCol6Lines.length * 17 + 12);
                 ctx.fillStyle = '#F8FAFC';
-                ctx.fillRect(80, curY, 1080, initRowH);
                 ctx.strokeStyle = '#CBD5E1';
-                ctx.strokeRect(80, curY, 1080, initRowH);
+                ctx.lineWidth = 1;
+                drawRoundedRect(ctx, 80, curY, 1080, initRowH, 4, true, true);
 
                 ctx.beginPath();
                 ctx.moveTo(1075, curY); ctx.lineTo(1075, curY + initRowH);
@@ -3339,9 +3485,9 @@
                     var modRowH = Math.max(42, maxLines * 18 + 14);
 
                     ctx.fillStyle = isRem ? '#FFFDFD' : '#FFFFFF';
-                    ctx.fillRect(80, curY, 1080, modRowH);
                     ctx.strokeStyle = isRem ? '#FCA5A5' : '#CBD5E1';
-                    ctx.strokeRect(80, curY, 1080, modRowH);
+                    ctx.lineWidth = 1;
+                    drawRoundedRect(ctx, 80, curY, 1080, modRowH, 4, true, true);
 
                     // Dividers
                     ctx.beginPath();
@@ -3424,7 +3570,7 @@
             ctx.lineWidth = 1.5;
             ctx.strokeStyle = '#64748B';
             ctx.setLineDash([6, 6]);
-            ctx.strokeRect(100, ySig, 340, sigBoxH);
+            drawRoundedRect(ctx, 100, ySig, 340, sigBoxH, 6, false, true);
             ctx.setLineDash([]);
 
             ctx.textAlign = 'center';
