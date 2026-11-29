@@ -429,6 +429,37 @@
     var lastEvalUser = null;
     var offTaskToastTimer = null;
 
+    var GENERAL_OS_SETTINGS = [
+        { key: 'volume', label: 'مستوى الصوت', group: 'الصوت' },
+        { key: 'muted', label: 'كتم الصوت', group: 'الصوت' },
+        { key: 'soundEnabled', label: 'تشغيل الصوت', group: 'الصوت' },
+        { key: 'brightness', label: 'سطوع الشاشة', group: 'العرض' },
+        { key: 'nightLight', label: 'الإضاءة الليلية', group: 'العرض' },
+        { key: 'resolution', label: 'دقة الشاشة', group: 'العرض' },
+        { key: 'orientation', label: 'اتجاه الشاشة', group: 'العرض' },
+        { key: 'wifiEnabled', label: 'شبكة Wi-Fi', group: 'الشبكة والإنترنت' },
+        { key: 'bluetoothEnabled', label: 'البلوتوث', group: 'الأجهزة' },
+        { key: 'airplaneMode', label: 'وضع الطيران', group: 'الشبكة والإنترنت' },
+        { key: 'batterySaver', label: 'توفير البطارية', group: 'النظام والطاقة' },
+        { key: 'vpnEnabled', label: 'إعدادات VPN', group: 'الشبكة والإنترنت' },
+        { key: 'proxyEnabled', label: 'إعدادات البروكسي (Proxy)', group: 'الشبكة والإنترنت' },
+        { key: 'taskbarAlign', label: 'محاذاة شريط المهام', group: 'شريط المهام' },
+        { key: 'taskbarShowSearch', label: 'أيقونة البحث في شريط المهام', group: 'شريط المهام' },
+        { key: 'taskbarShowTaskView', label: 'أيقونة عرض المهام', group: 'شريط المهام' },
+        { key: 'desktopIconSize', label: 'حجم أيقونات سطح المكتب', group: 'سطح المكتب' },
+        { key: 'desktopSort', label: 'فرز عناصر سطح المكتب', group: 'سطح المكتب' },
+        { key: 'highContrast', label: 'التباين العالي', group: 'إمكانية الوصول' },
+        { key: 'reducedMotion', label: 'تقليل الحركة', group: 'إمكانية الوصول' },
+        { key: 'textScale', label: 'حجم النصوص', group: 'إمكانية الوصول' },
+        { key: 'screenSaver', label: 'شاشة التوقف', group: 'التخصيص' },
+        { key: 'screenSaverWait', label: 'مهلة شاشة التوقف', group: 'التخصيص' },
+        { key: 'powerMode', label: 'نمط الطاقة', group: 'النظام والطاقة' },
+        { key: 'gameMode', label: 'وضع الألعاب', group: 'الألعاب' },
+        { key: 'dnd', label: 'وضع عدم الإزعاج', group: 'الإشعارات' },
+        { key: 'snapWindowsEnabled', label: 'التقاط النوافذ (Snap)', group: 'النظام' }
+    ];
+    var lastSeenGeneralSettings = {};
+
     function dismissOffTaskToast() {
         if (offTaskToastTimer) {
             clearTimeout(offTaskToastTimer);
@@ -524,6 +555,14 @@
         skippedSubSteps = {};
         lastEvalUser = st ? String(st.currentUser || 'MENIAI') : 'MENIAI';
         dismissOffTaskToast();
+        lastSeenGeneralSettings = {};
+        var st = global.Win11State ? global.Win11State.get() : null;
+        if (st) {
+            for (var g = 0; g < GENERAL_OS_SETTINGS.length; g++) {
+                var gKey = GENERAL_OS_SETTINGS[g].key;
+                lastSeenGeneralSettings[gKey] = st[gKey];
+            }
+        }
         for (var i = 0; i < tasks.length; i++) {
             tasks[i].earnedPoints = 0;
             tasks[i].deductedPoints = 0;
@@ -1028,6 +1067,23 @@
             }
         }
 
+        // Universal Settings Tampering Detection: Monitor all general OS settings outside active tasks
+        if (student.activeSession && st && !isGuestNow) {
+            for (var gi = 0; gi < GENERAL_OS_SETTINGS.length; gi++) {
+                var gItem = GENERAL_OS_SETTINGS[gi];
+                var gk = gItem.key;
+                if (lastSeenGeneralSettings[gk] === undefined) {
+                    lastSeenGeneralSettings[gk] = st[gk];
+                } else if (st[gk] !== lastSeenGeneralSettings[gk]) {
+                    lastSeenGeneralSettings[gk] = st[gk];
+                    var mGenTitle = 'تعديل غير مطلوب (' + gItem.label + ')';
+                    if (!hasMistake(0, mGenTitle)) {
+                        recordUnrequestedChange(gItem.label, 'تم رصد تغيير في إعداد «' + gItem.label + '» (' + gItem.group + ') وهو غير مطلوب في أي من المهام التقويمية.');
+                    }
+                }
+            }
+        }
+
         // Enforce sequential Active Task rule (Section 2):
         // 1. Freeze already completed or skipped tasks (< activeTaskIndex) globally across user switches (Section 6.5)
         for (var cIdx = 0; cIdx < activeTaskIndex && cIdx < enabledList.length; cIdx++) {
@@ -1062,10 +1118,6 @@
                 if (!isGuestNow && student.activeSession) {
                     var penAmt = Math.max(0.25, config.penalty_error || 0.25);
                     if (oIdx > activeTaskIndex) {
-                        if (otherTk.id === 1) {
-                            // Display language adjustments to any language at any time are completely exempt from penalties
-                            continue;
-                        }
                         earlyTaintedMap[otherTk.id] = true;
                         activeTouchedMap[otherTk.id] = false;
                         recordMistake(
@@ -1077,10 +1129,6 @@
                         );
                         showOffTaskToast('تم خصم نقاط: إجراء مبكر يخص (' + otherTk.titleAr + ') قبل إتمام (' + (curActiveTk ? curActiveTk.titleAr : '') + ').');
                     } else if (curActiveTk) {
-                        // Display language adjustments (Task 1) - e.g. switching to any language for comfort - are exempt from off-task penalty
-                        if (otherTk.id === 1) {
-                            continue;
-                        }
                         recordMistake(
                             curActiveTk.id,
                             'تعديل خارج المهمة النشطة (' + otherTk.titleAr + ')',
@@ -1446,6 +1494,14 @@
         student.startedAtIso = new Date().toISOString();
         student.quizResults = [];
         sectionTimings = {};
+        lastSeenGeneralSettings = {};
+        var st = global.Win11State ? global.Win11State.get() : null;
+        if (st) {
+            for (var g = 0; g < GENERAL_OS_SETTINGS.length; g++) {
+                var gKey = GENERAL_OS_SETTINGS[g].key;
+                lastSeenGeneralSettings[gKey] = st[gKey];
+            }
+        }
         for (var i = 0; i < tasks.length; i++) {
             tasks[i].startedAt = null;
             tasks[i].endedAt = null;

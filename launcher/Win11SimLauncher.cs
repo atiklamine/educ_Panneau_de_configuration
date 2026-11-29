@@ -596,7 +596,7 @@ namespace Win11SimHost
                     }
 
                     string teachName = "الأستاذ المشرف";
-                    Match mTeach = Regex.Match(html ?? "", @"المشرف البيداغوجي والمؤسسة[\s\S]*?<strong>([^<]+)</strong>");
+                    Match mTeach = Regex.Match(html ?? "", @"(?:المشرف التعليمي والمؤسسة|المشرف البيداغوجي والمؤسسة)[\s\S]*?<strong>([^<]+)</strong>");
                     if (mTeach.Success) teachName = CleanHtml(mTeach.Groups[1].Value);
                     else
                     {
@@ -605,11 +605,11 @@ namespace Win11SimHost
                     }
 
                     string acadYear = "2025/2026";
-                    Match mYear = Regex.Match(html ?? "", @"Année scolaire:[\s\S]*?<strong>([^<]+)</strong>");
+                    Match mYear = Regex.Match(html ?? "", @"(?:Année scolaire|السنة الدراسية):[\s\S]*?<strong>([^<]+)</strong>");
                     if (mYear.Success) acadYear = CleanHtml(mYear.Groups[1].Value);
 
                     string levelName = "1AS (جذع مشترك)";
-                    Match mLevel = Regex.Match(html ?? "", @"Niveau:[\s\S]*?<strong>([^<]+)</strong>");
+                    Match mLevel = Regex.Match(html ?? "", @"(?:Niveau|المستوى):[\s\S]*?<strong>([^<]+)</strong>");
                     if (mLevel.Success) levelName = CleanHtml(mLevel.Groups[1].Value);
 
                     // Extract or find Logo Image (Strict: from HTML/Teacher Settings, or fallback to adjacent logo)
@@ -674,12 +674,12 @@ namespace Win11SimHost
                         float destY = 86f + ((maxH - destH) / 2f);
                         g.DrawImage(logoImg, destX, destY, destW, destH);
 
-                        // Left Box: Année scolaire & Niveau (LTR, X = 80 to 540, left-aligned)
+                        // Left Box: السنة الدراسية & المستوى (LTR, X = 80 to 540, left-aligned)
                         using (Font fGridLtr = new Font("Segoe UI", 10.5f, FontStyle.Regular))
                         using (Brush bGridText = new SolidBrush(Color.FromArgb(51, 65, 85)))
                         {
-                            g.DrawString("Année scolaire: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 460, 24), ltrLeft);
-                            g.DrawString("Niveau: " + levelName, fGridLtr, bGridText, new RectangleF(80, 114, 460, 24), ltrLeft);
+                            g.DrawString("السنة الدراسية: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 460, 24), ltrLeft);
+                            g.DrawString("المستوى: " + levelName, fGridLtr, bGridText, new RectangleF(80, 114, 460, 24), ltrLeft);
                         }
                     }
                     else
@@ -694,12 +694,12 @@ namespace Win11SimHost
                             g.DrawString("الأستاذ المشرف: " + teachName, fGridReg, bGridText, new RectangleF(620, 115, 540, 25), rtlRight);
                         }
 
-                        // Left Box: Année scolaire & Niveau (LTR, X = 80 to 620, Width = 540, left-aligned)
+                        // Left Box: السنة الدراسية & المستوى (LTR, X = 80 to 620, Width = 540, left-aligned)
                         using (Font fGridLtr = new Font("Segoe UI", 11f, FontStyle.Regular))
                         using (Brush bGridText = new SolidBrush(Color.FromArgb(51, 65, 85)))
                         {
-                            g.DrawString("Année scolaire: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 540, 25), ltrLeft);
-                            g.DrawString("Niveau: " + levelName, fGridLtr, bGridText, new RectangleF(80, 115, 540, 25), ltrLeft);
+                            g.DrawString("السنة الدراسية: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 540, 25), ltrLeft);
+                            g.DrawString("المستوى: " + levelName, fGridLtr, bGridText, new RectangleF(80, 115, 540, 25), ltrLeft);
                         }
                     }
 
@@ -1558,6 +1558,7 @@ namespace Win11SimHost
                     {
                         if (title.IndexOf("محاكي", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             title.IndexOf("Windows 11", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                            title.IndexOf("المساعد التعليمي", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             title.IndexOf("المساعد البيداغوجي", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             title.IndexOf("127.0.0.1", StringComparison.OrdinalIgnoreCase) >= 0 ||
                             title.IndexOf("Win11", StringComparison.OrdinalIgnoreCase) >= 0)

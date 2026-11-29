@@ -110,13 +110,13 @@ assert(cssContent.includes('#pedagogy-hud:not(.is-open)'), 'CSS must include #pe
 assert(cssContent.includes('display: none !important'), 'CSS must enforce display: none !important for closed HUD');
 console.log('✓ Test 5 Passed: CSS enforces display: none !important for closed HUD');
 
-// 6. Verify C# launcher left-aligns Année scolaire and Niveau
+// 6. Verify C# launcher left-aligns السنة الدراسية and المستوى
 const csContent = fs.readFileSync('launcher/Win11SimLauncher.cs', 'utf8');
 assert(csContent.includes('StringFormat ltrLeft = new StringFormat();'), 'Launcher must declare ltrLeft StringFormat');
 assert(csContent.includes('ltrLeft.Alignment = StringAlignment.Near;'), 'ltrLeft must use StringAlignment.Near for left alignment');
-assert(csContent.includes('g.DrawString("Année scolaire: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 460, 24), ltrLeft);'), 'Année scolaire with logo must use ltrLeft');
-assert(csContent.includes('g.DrawString("Année scolaire: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 540, 25), ltrLeft);'), 'Année scolaire without logo must use ltrLeft');
-console.log('✓ Test 6 Passed: Win11SimLauncher.cs draws Année scolaire and Niveau with ltrLeft');
+assert(csContent.includes('g.DrawString("السنة الدراسية: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 460, 24), ltrLeft);'), 'السنة الدراسية with logo must use ltrLeft');
+assert(csContent.includes('g.DrawString("السنة الدراسية: " + acadYear, fGridLtr, bGridText, new RectangleF(80, 88, 540, 25), ltrLeft);'), 'السنة الدراسية without logo must use ltrLeft');
+console.log('✓ Test 6 Passed: Win11SimLauncher.cs draws السنة الدراسية and المستوى with ltrLeft');
 
 console.log('\nALL HUD CLOSE & REACTIVITY TESTS PASSED SUCCESSFULLY!');
 process.exit(0);

@@ -923,9 +923,30 @@ html[dir="ltr"] .hud-resize-corner {
         page-break-inside: avoid;
         break-inside: avoid;
     }
+    .a4-page-break {
+        page-break-before: always !important;
+        break-before: page !important;
+        height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+    }
+    .a4-report-table td,
+    .a4-audit-table td {
+        color: #0F172A !important;
+        font-size: 11.5px !important;
+    }
 }
 #print-report-container {
     display: none;
+}
+
+.a4-page-break {
+    page-break-before: always;
+    break-before: page;
+    height: 0;
+    margin: 0;
+    padding: 0;
 }
 
 /* Section D: Audit & Identity Modification Log (Anti-Cheating / Impersonation Prevention) */
