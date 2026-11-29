@@ -586,11 +586,64 @@
         }
     }
 
-    function hasMistake(taskId, title) {
+    var lastMistakeTimes = {};
+
+    function normalizeSettingCategory(label) {
+        var l = String(label || '').toLowerCase();
+        if (l.indexOf('wi-fi') !== -1 || l.indexOf('wifi') !== -1 || l.indexOf('اللاسلكية') !== -1) return 'wifi';
+        if (l.indexOf('طيران') !== -1 || l.indexOf('airplane') !== -1) return 'airplane';
+        if (l.indexOf('vpn') !== -1) return 'vpn';
+        if (l.indexOf('بلوتوث') !== -1 || l.indexOf('bluetooth') !== -1) return 'bluetooth';
+        if (l.indexOf('بروكسي') !== -1 || l.indexOf('proxy') !== -1) return 'proxy';
+        if (l.indexOf('ألعاب') !== -1 || l.indexOf('gaming') !== -1 || l.indexOf('gamemode') !== -1) return 'gaming';
+        if (l.indexOf('فأرة') !== -1 || l.indexOf('mouse') !== -1) return 'mouse';
+        if (l.indexOf('صوت') !== -1 || l.indexOf('volume') !== -1 || l.indexOf('sound') !== -1) return 'sound';
+        if (l.indexOf('سطوع') !== -1 || l.indexOf('شاشة') !== -1 || l.indexOf('nightlight') !== -1) return 'display';
+        return l;
+    }
+
+    function hasMistake(taskId, title, category) {
+        var cat = category || normalizeSettingCategory(title);
         for (var i = 0; i < mistakes.length; i++) {
-            if (mistakes[i].taskId === taskId && mistakes[i].title === title) return true;
+            if (mistakes[i].taskId === taskId) {
+                if (mistakes[i].title === title) return true;
+                if (cat && mistakes[i].settingCategory && mistakes[i].settingCategory === cat) return true;
+            }
         }
         return false;
+    }
+
+    function getActiveTaskAndStepContext() {
+        var ordered = syncConfiguredTasks();
+        var enabledList = [];
+        for (var ei = 0; ei < ordered.length; ei++) {
+            if (ordered[ei].enabled !== false) enabledList.push(ordered[ei]);
+        }
+        var curTk = (activeTaskIndex < enabledList.length) ? enabledList[activeTaskIndex] : null;
+        if (!curTk) {
+            return {
+                taskNum: 0,
+                stepNum: 0,
+                taskTitle: 'مهام عامة للنظام',
+                contextStr: 'أثناء استكشاف النظام'
+            };
+        }
+        var stepNum = 1;
+        if (curTk.subSteps && curTk.subSteps.length > 0) {
+            for (var si = 0; si < curTk.subSteps.length; si++) {
+                if (!curTk.subSteps[si].ok && !curTk.subSteps[si].skipped) {
+                    stepNum = si + 1;
+                    break;
+                }
+            }
+        }
+        var taskNum = curTk.id || (activeTaskIndex + 1);
+        return {
+            taskNum: taskNum,
+            stepNum: stepNum,
+            taskTitle: curTk.titleAr || ('المهمة ' + taskNum),
+            contextStr: 'المهمة ' + taskNum + ' (الخطوة ' + stepNum + ')'
+        };
     }
 
     function pad2(n) {
@@ -613,34 +666,69 @@
         return pad2(h) + '-' + pad2(m) + '-' + pad2(rem);
     }
 
-    function recordMistake(taskId, title, desc, penalty, type) {
+    function recordMistake(taskId, title, desc, penalty, type, extra) {
+        var curCtx = getActiveTaskAndStepContext();
         var tkTitle = '';
-        for (var i = 0; i < tasks.length; i++) {
-            if (tasks[i].id === taskId) { tkTitle = tasks[i].titleAr; break; }
+        if (taskId && taskId > 0) {
+            for (var i = 0; i < tasks.length; i++) {
+                if (tasks[i].id === taskId) { tkTitle = tasks[i].titleAr; break; }
+            }
         }
-        // Strict Section 7.2 rule: every recorded mistake causes a positive deduction (>= 0.25)
         var rawPen = Number(penalty);
         var effPen = (!isNaN(rawPen) && rawPen > 0) ? rawPen : 0.25;
+        var category = (extra && extra.category) ? extra.category : normalizeSettingCategory(title);
+        var violationType = (extra && extra.violationType) ? extra.violationType : title;
+        var observedAction = (extra && extra.observedAction) ? extra.observedAction : desc;
+        var contextStr = (extra && extra.contextStr) ? extra.contextStr : curCtx.contextStr;
+
         mistakes.push({
             time: formatDuration(student.elapsedSeconds),
-            taskId: taskId,
-            taskTitle: tkTitle || 'مهام عامة للنظام',
+            taskId: taskId || 0,
+            taskTitle: tkTitle || curCtx.taskTitle || 'مهام عامة للنظام',
+            taskNum: curCtx.taskNum,
+            stepNum: curCtx.stepNum,
+            contextStr: contextStr,
             type: type || 'error',
             title: title,
+            violationType: violationType,
+            observedAction: observedAction,
             desc: desc,
+            settingCategory: category,
             penalty: Number(effPen.toFixed(2))
         });
+        lastMistakeTimes[category] = student.elapsedSeconds;
         notify();
     }
 
-    function recordUnrequestedChange(settingLabel, detail) {
+    function recordUnrequestedChange(settingLabel, detail, settingKey) {
         if (!student.activeSession) return;
         var lbl = settingLabel || 'إعدادات النظام';
+        var cat = settingKey ? normalizeSettingCategory(settingKey) : normalizeSettingCategory(lbl);
         var mTitle = 'تعديل غير مطلوب (' + lbl + ')';
-        if (hasMistake(0, mTitle)) return;
-        var desc = detail || ('تعديل إعدادات «' + lbl + '» وهو إجراء غير مطلوب ضمن المهام التقويمية المحددة.');
+        if (hasMistake(0, mTitle, cat)) return;
+        var nowSec = student.elapsedSeconds || 0;
+        if (lastMistakeTimes[cat] !== undefined && (nowSec - lastMistakeTimes[cat]) < 3) return;
+
+        var vType = 'تعديل غير مطلوب: ' + lbl;
+        var observed = detail;
+        if (!observed) {
+            if (cat === 'wifi') observed = 'تغيير حالة اتصال Wi-Fi (الشبكة والإنترنت)';
+            else if (cat === 'airplane') observed = 'تفعيل/تعطيل نمط الطيران (Airplane Mode)';
+            else if (cat === 'bluetooth') observed = 'تغيير حالة البلوتوث (الأجهزة)';
+            else if (cat === 'vpn') observed = 'تعديل إعدادات شبكة VPN';
+            else if (cat === 'proxy') observed = 'تعديل إعدادات البروكسي (Proxy)';
+            else if (cat === 'mouse') observed = 'تبديل الزر الأساسي للفأرة خارج المطلوب';
+            else if (cat === 'sound') observed = 'تعديل مستوى الصوت أو كتم الصوت';
+            else if (cat === 'gaming') observed = 'تعديل إعدادات وضع الألعاب';
+            else observed = 'تعديل إعدادات «' + lbl + '» خارج مهام النشاط';
+        }
+
         var penAmt = Math.max(0.25, config.penalty_error || 0.25);
-        recordMistake(0, mTitle, desc, penAmt, 'unrequested');
+        recordMistake(0, mTitle, observed, penAmt, 'unrequested', {
+            category: cat,
+            violationType: vType,
+            observedAction: observed
+        });
         showOffTaskToast('تم خصم ' + penAmt.toFixed(2) + ' نقطة: تعديل «' + lbl + '» غير مطلوب في المهام التقويمية المحددة.');
         if (global.Win11Notifications && typeof global.Win11Notifications.showToast === 'function') {
             global.Win11Notifications.showToast({
@@ -1059,16 +1147,40 @@
             if (ordered[ei].enabled !== false) enabledList.push(ordered[ei]);
         }
         var st = global.Win11State.get();
+        var curUserNow = st ? String(st.currentUser || 'MENIAI') : 'MENIAI';
+        var isGuestNow = (curUserNow.toLowerCase() === 'invité' || curUserNow.toLowerCase() === 'invite');
 
-        if (st && st.mouseButtonsInverted && student.activeSession) {
+        // If user switched accounts (e.g. Task 6 multi-user steps), resync non-active task signatures and ALL general settings
+        // so per-user profiles never trigger false unrequested or off-task penalties!
+        if (lastEvalUser !== null && curUserNow !== lastEvalUser) {
+            for (var sIdx = 0; sIdx < enabledList.length; sIdx++) {
+                if (sIdx !== activeTaskIndex) {
+                    lastSeenSignatures[enabledList[sIdx].id] = getTaskSignature(enabledList[sIdx].id, st);
+                }
+            }
+            if (st) {
+                for (var gi = 0; gi < GENERAL_OS_SETTINGS.length; gi++) {
+                    lastSeenGeneralSettings[GENERAL_OS_SETTINGS[gi].key] = st[GENERAL_OS_SETTINGS[gi].key];
+                }
+            }
+            lastEvalUser = curUserNow;
+        }
+
+        if (st && st.mouseButtonsInverted && student.activeSession && !isGuestNow) {
             var mMouseTitle = 'تعديل غير مطلوب (تبديل الزر الأساسي للفأرة)';
-            if (!hasMistake(0, mMouseTitle)) {
-                recordUnrequestedChange('تبديل الزر الأساسي للفأرة', 'تم تفعيل تبديل الزر الأساسي للفأرة وهو غير مطلوب في التعليمات.');
+            if (!hasMistake(0, mMouseTitle, 'mouse')) {
+                recordUnrequestedChange('تبديل الزر الأساسي للفأرة', 'تبديل الزر الأساسي للفأرة خارج متطلبات النشاط', 'mouse');
             }
         }
 
         // Universal Settings Tampering Detection: Monitor all general OS settings outside active tasks
         if (student.activeSession && st && !isGuestNow) {
+            var airplaneChanged = (lastSeenGeneralSettings['airplaneMode'] !== undefined && st.airplaneMode !== lastSeenGeneralSettings['airplaneMode']);
+            if (airplaneChanged) {
+                lastSeenGeneralSettings['wifiEnabled'] = st.wifiEnabled;
+                lastSeenGeneralSettings['bluetoothEnabled'] = st.bluetoothEnabled;
+            }
+
             for (var gi = 0; gi < GENERAL_OS_SETTINGS.length; gi++) {
                 var gItem = GENERAL_OS_SETTINGS[gi];
                 var gk = gItem.key;
@@ -1077,8 +1189,9 @@
                 } else if (st[gk] !== lastSeenGeneralSettings[gk]) {
                     lastSeenGeneralSettings[gk] = st[gk];
                     var mGenTitle = 'تعديل غير مطلوب (' + gItem.label + ')';
-                    if (!hasMistake(0, mGenTitle)) {
-                        recordUnrequestedChange(gItem.label, 'تم رصد تغيير في إعداد «' + gItem.label + '» (' + gItem.group + ') وهو غير مطلوب في أي من المهام التقويمية.');
+                    var mCat = normalizeSettingCategory(gItem.label);
+                    if (!hasMistake(0, mGenTitle, mCat)) {
+                        recordUnrequestedChange(gItem.label, null, gk);
                     }
                 }
             }
@@ -1092,18 +1205,6 @@
                 enabledList[cIdx].completed = true;
             }
         }
-
-        // If user switched accounts (e.g. Task 6 multi-user steps), resync non-active task signatures so per-user profiles don't trigger false off-task penalties
-        var curUserNow = st ? String(st.currentUser || 'MENIAI') : 'MENIAI';
-        if (lastEvalUser !== null && curUserNow !== lastEvalUser) {
-            for (var sIdx = 0; sIdx < enabledList.length; sIdx++) {
-                if (sIdx !== activeTaskIndex) {
-                    lastSeenSignatures[enabledList[sIdx].id] = getTaskSignature(enabledList[sIdx].id, st);
-                }
-            }
-        }
-        lastEvalUser = curUserNow;
-        var isGuestNow = (curUserNow.toLowerCase() === 'invité');
 
         // 2. Detect committed Off-Task / premature actions across ALL non-active tasks
         var curActiveTk = (activeTaskIndex < enabledList.length) ? enabledList[activeTaskIndex] : null;
@@ -1120,21 +1221,33 @@
                     if (oIdx > activeTaskIndex) {
                         earlyTaintedMap[otherTk.id] = true;
                         activeTouchedMap[otherTk.id] = false;
+                        var earlyViolation = 'إجراء مبكر خارج التسلسل';
+                        var earlyObserved = 'محاولة إنجاز إعدادات («' + otherTk.titleAr + '») قبل أوانها';
                         recordMistake(
                             otherTk.id,
                             'إجراء مبكر',
-                            'محاولة تنفيذ إجراء يخص (' + otherTk.titleAr + ') قبل إتمام المهمة النشطة الحالية (' + (curActiveTk ? curActiveTk.titleAr : '') + ').',
+                            earlyObserved,
                             penAmt,
-                            'early'
+                            'early',
+                            {
+                                violationType: earlyViolation,
+                                observedAction: earlyObserved
+                            }
                         );
                         showOffTaskToast('تم خصم نقاط: إجراء مبكر يخص (' + otherTk.titleAr + ') قبل إتمام (' + (curActiveTk ? curActiveTk.titleAr : '') + ').');
                     } else if (curActiveTk) {
+                        var offViolation = 'تعديل خارج المهمة النشطة';
+                        var offObserved = 'تعديل إعدادات تخص («' + otherTk.titleAr + '») أثناء العمل على مهمة أخرى';
                         recordMistake(
                             curActiveTk.id,
                             'تعديل خارج المهمة النشطة (' + otherTk.titleAr + ')',
-                            'تم تنفيذ تعديل يخص (' + otherTk.titleAr + ') أثناء تفعيل مهمة (' + curActiveTk.titleAr + ').',
+                            offObserved,
                             penAmt,
-                            'off_task'
+                            'off_task',
+                            {
+                                violationType: offViolation,
+                                observedAction: offObserved
+                            }
                         );
                         showOffTaskToast('تم خصم نقاط: أنت الآن في مهمة "' + curActiveTk.titleAr + '" وليس "' + otherTk.titleAr + '".');
                     }
@@ -2434,6 +2547,7 @@
                 performanceLevel: lvl,
                 levelShort: lvlShort,
                 mistakes: mistakes.slice(),
+                penaltiesDetail: mistakes.slice(),
                 quizOptIn: student.quizOptIn !== false,
                 quizResults: (student.quizResults || []).slice(),
                 rankingKey: [net.toFixed(2), getEffectiveElapsedSeconds(), mistakes.length]

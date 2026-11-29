@@ -89,7 +89,7 @@
             hasChangedDisplayLanguage: false,
             numerals: 'latin',
             powerMode: 'balanced',
-            gameMode: !isGuest,
+            gameMode: true,
             dnd: false,
             notifications: createDefaultNotifications(),
             userApps: createDefaultUserApps(),

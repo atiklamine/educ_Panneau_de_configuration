@@ -1144,8 +1144,15 @@
                 }
             }
         }
-        var penaltiesCount = (scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail)) ? scores.penaltiesDetail.length : 0;
-        var isMultiPageHtml = hasModifications || (enabledTasks.length >= 6 && penaltiesCount >= 2) || (penaltiesCount >= 4);
+        var mistakesList = (scores.mistakes && Array.isArray(scores.mistakes))
+            ? scores.mistakes
+            : ((scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail))
+                ? scores.penaltiesDetail
+                : ((global.Win11Assessment && typeof global.Win11Assessment.getMistakes === 'function')
+                    ? global.Win11Assessment.getMistakes()
+                    : []));
+        var penaltiesCount = mistakesList.length;
+        var isMultiPageHtml = hasModifications || (enabledTasks.length >= 5 && penaltiesCount >= 2) || (penaltiesCount >= 3);
 
         // ==========================================
         // 2. TOP SCORE & DURATION HIGHLIGHT BAR (HIGHLIGHTED AT VERY TOP BEFORE DETAILS)
@@ -1579,13 +1586,15 @@
         if (pen > 0 && mistakesList && mistakesList.length > 0) {
             var deductionRowsHtml = mistakesList.map(function (m, idx) {
                 var tStr = m.time ? ('<bdi dir="ltr">[' + esc(m.time) + ']</bdi>') : '-';
-                var tkStr = m.taskTitle ? bidi(m.taskTitle) : '-';
+                var ctxStr = m.contextStr ? bidi(m.contextStr) : (m.taskTitle ? bidi(m.taskTitle) : '-');
+                var vTypeStr = bidi(m.violationType || m.title || 'مخالفة تسلسل المهام');
+                var obsStr = bidi(m.observedAction || m.desc || '');
                 var pStr = '-' + Number(m.penalty || 0.25).toFixed(2);
                 return '<tr style="border-bottom:1px solid #FECACA;background:#FFF5F5;">' +
                     '<td style="text-align:center;font-weight:700;color:#DC2626;padding:4px 6px;">' + (idx + 1) + '</td>' +
-                    '<td style="padding:4px 8px;font-weight:700;color:#991B1B;">' + bidi(m.title || 'مخالفة تسلسل المهام') + '</td>' +
-                    '<td style="padding:4px 8px;font-size:11px;color:#7F1D1D;">' + tStr + ' ' + tkStr + '</td>' +
-                    '<td style="padding:4px 8px;font-size:11px;color:#7F1D1D;">' + bidi(m.desc || '') + '</td>' +
+                    '<td style="padding:4px 8px;font-weight:700;color:#991B1B;">' + vTypeStr + '</td>' +
+                    '<td style="padding:4px 8px;font-size:11px;color:#7F1D1D;">' + tStr + ' ' + ctxStr + '</td>' +
+                    '<td style="padding:4px 8px;font-size:11px;color:#7F1D1D;">' + obsStr + '</td>' +
                     '<td style="text-align:center;font-weight:700;color:#DC2626;padding:4px 6px;"><bdi dir="ltr">' + pStr + '</bdi></td>' +
                 '</tr>';
             }).join('');
@@ -2849,8 +2858,8 @@
                     rNote = 'لم يتم استيفاء الخطوات العملية.';
                 }
 
-                ctx.font = '11px "Segoe UI", Tahoma, sans-serif';
-                var noteLines = wrapCanvasText(ctx, rNote, 270);
+                ctx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
+                var noteLines = wrapCanvasText(ctx, rNote, 255);
                 var maxLines = Math.max(titleLines.length, noteLines.length, 1);
                 var rowH = Math.max(34, maxLines * 16 + 14);
 
@@ -2903,17 +2912,18 @@
                     ctx.fillText('0.00', 405, curY + 20);
                 }
 
-                // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width)
+                // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width with safe inner margins)
                 ctx.save();
                 ctx.beginPath();
                 ctx.rect(80, curY, 290, rowH);
                 ctx.clip();
                 ctx.textAlign = 'right';
-                ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
+                ctx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
                 ctx.fillStyle = hasSubStepsSkipped ? '#92400E' : '#0F172A';
                 for (var nl = 0; nl < noteLines.length; nl++) {
                     ctx.fillText(noteLines[nl], 360, curY + 20 + (nl * 16));
                 }
+                ctx.restore();
                 ctx.restore();
 
                 curY += rowH;
@@ -2966,8 +2976,8 @@
                         qNote = 'استنفاد المحاولات دون إجابة صحيحة (0%)';
                     }
 
-                    ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
-                    var qNoteLines = wrapCanvasText(ctx, qNote, 270);
+                    ctx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
+                    var qNoteLines = wrapCanvasText(ctx, qNote, 255);
                     var qMaxLines = Math.max(qTitleLines.length, qNoteLines.length, 1);
                     var qRowH = Math.max(30, qMaxLines * 16 + 12);
 
@@ -3020,13 +3030,13 @@
                         ctx.fillText('0.00', 405, curY + 19);
                     }
 
-                    // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width)
+                    // Col 8: Notes (Top Aligned, Multi-line, Clipped to 290px cell width with safe inner margins)
                     ctx.save();
                     ctx.beginPath();
                     ctx.rect(80, curY, 290, qRowH);
                     ctx.clip();
                     ctx.textAlign = 'right';
-                    ctx.font = '12px "Segoe UI", Tahoma, sans-serif';
+                    ctx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
                     ctx.fillStyle = '#0F172A';
                     for (var qnl = 0; qnl < qNoteLines.length; qnl++) {
                         ctx.fillText(qNoteLines[qnl], 360, curY + 19 + (qnl * 16));
@@ -3237,7 +3247,7 @@
                         tCtx.fillText(String(mi + 1), 1140, my + 18);
                         tCtx.restore();
 
-                        // Col 2 (Title): 770..1120
+                        // Col 2 (Title / Violation Type): 770..1120
                         tCtx.save();
                         tCtx.beginPath();
                         tCtx.rect(770, my, 350, rowH);
@@ -3245,7 +3255,7 @@
                         tCtx.font = 'bold 12px "Segoe UI", Tahoma, sans-serif';
                         tCtx.fillStyle = '#991B1B';
                         tCtx.textAlign = 'right';
-                        var mTitle = m.title || 'مخالفة تسلسل المهام';
+                        var mTitle = m.violationType || m.title || 'مخالفة تسلسل المهام';
                         if (mTitle.length > 50) mTitle = mTitle.substring(0, 48) + '...';
                         tCtx.fillText(mTitle, 1110, my + 18);
                         tCtx.restore();
@@ -3258,12 +3268,12 @@
                         tCtx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
                         tCtx.fillStyle = '#0F172A';
                         tCtx.textAlign = 'right';
-                        var ctxStr = (m.time ? ('[' + m.time + '] ') : '') + (m.taskTitle ? ('أثناء ' + m.taskTitle) : '-');
-                        if (ctxStr.length > 36) ctxStr = ctxStr.substring(0, 34) + '...';
+                        var ctxStr = (m.time ? ('[' + m.time + '] ') : '') + (m.contextStr || (m.taskTitle ? ('أثناء ' + m.taskTitle) : '-'));
+                        if (ctxStr.length > 40) ctxStr = ctxStr.substring(0, 38) + '...';
                         tCtx.fillText(ctxStr, 760, my + 18);
                         tCtx.restore();
 
-                        // Col 4 (Action / Desc): 200..520
+                        // Col 4 (Action / Observed Setting): 200..520
                         tCtx.save();
                         tCtx.beginPath();
                         tCtx.rect(200, my, 320, rowH);
@@ -3271,8 +3281,8 @@
                         tCtx.font = '11.5px "Segoe UI", Tahoma, sans-serif';
                         tCtx.fillStyle = '#0F172A';
                         tCtx.textAlign = 'right';
-                        var mDesc = m.desc || '';
-                        if (mDesc.length > 48) mDesc = mDesc.substring(0, 46) + '...';
+                        var mDesc = m.observedAction || m.desc || '';
+                        if (mDesc.length > 52) mDesc = mDesc.substring(0, 50) + '...';
                         tCtx.fillText(mDesc, 510, my + 18);
                         tCtx.restore();
 
@@ -3728,10 +3738,17 @@
             }
 
             // Estimate Section C height & determine if multi-page is required to prevent ANY overlap
-            var penaltiesList = (scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail)) ? scores.penaltiesDetail : [];
-            var estimatedSecCHeight = 36 + 38 + (penaltiesList.length > 0 ? (76 + penaltiesList.length * 22) : 0) + 170 + 20;
+            var penaltiesList = (scores.mistakes && Array.isArray(scores.mistakes))
+                ? scores.mistakes
+                : ((scores.penaltiesDetail && Array.isArray(scores.penaltiesDetail))
+                    ? scores.penaltiesDetail
+                    : ((global.Win11Assessment && typeof global.Win11Assessment.getMistakes === 'function')
+                        ? global.Win11Assessment.getMistakes()
+                        : []));
+            var pCount = penaltiesList.length;
+            var estimatedSecCHeight = 36 + 44 + (pCount > 0 ? (56 + pCount * 28 + 32) : 34) + 140 + 20;
             var sigBoxNeededH = 130;
-            var isMultiPage = hasModifications || ((curY + estimatedSecCHeight + sigBoxNeededH) > 1530);
+            var isMultiPage = hasModifications || (pCount >= 2 && enabledTasks.length >= 5) || (pCount >= 3) || ((curY + estimatedSecCHeight + sigBoxNeededH) > 1460);
 
             if (isMultiPage) {
                 // Page 1: Add Continuation Prompt & Footer
@@ -3813,11 +3830,6 @@
                 ]);
             } else {
                 // Page 1: Single page layout (Everything fits cleanly without overlap)
-                curY = drawSectionC(ctx, curY);
-                drawSignatureBox(ctx, curY);
-                drawFooter(ctx, 1, 1);
-
-                var dUrl = canvas.toDataURL('image/jpeg', 0.94);
                 curY = drawSectionC(ctx, curY);
                 drawSignatureBox(ctx, curY);
                 drawFooter(ctx, 1, 1);

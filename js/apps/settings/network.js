@@ -33,7 +33,7 @@
             permAction: 'network.wifi',
             onChange: function (v) {
                 if (global.Win11Assessment && typeof global.Win11Assessment.recordUnrequestedChange === 'function') {
-                    global.Win11Assessment.recordUnrequestedChange('الشبكة اللاسلكية Wi-Fi');
+                    global.Win11Assessment.recordUnrequestedChange('شبكة Wi-Fi', null, 'wifiEnabled');
                 }
                 global.Win11State.setWifiEnabled(v);
                 ctx.navigate('network', 'main');
@@ -48,7 +48,7 @@
             permAction: 'network.admin',
             onChange: function (v) {
                 if (global.Win11Assessment && typeof global.Win11Assessment.recordUnrequestedChange === 'function') {
-                    global.Win11Assessment.recordUnrequestedChange('نمط الطيران Airplane Mode');
+                    global.Win11Assessment.recordUnrequestedChange('وضع الطيران', null, 'airplaneMode');
                 }
                 global.Win11State.setAirplaneMode(v);
                 ctx.navigate('network', 'main');
@@ -63,7 +63,7 @@
             permAction: 'network.admin',
             onChange: function (v) {
                 if (global.Win11Assessment && typeof global.Win11Assessment.recordUnrequestedChange === 'function') {
-                    global.Win11Assessment.recordUnrequestedChange('شبكة VPN');
+                    global.Win11Assessment.recordUnrequestedChange('إعدادات VPN', null, 'vpnEnabled');
                 }
                 global.Win11State.set({ vpnEnabled: v });
             }
