@@ -6,22 +6,25 @@
 
 <p align="center">
   <a href="https://atiklamine.github.io/educ_Panneau_de_configuration/" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/🌐_تجربة_المحاكي_أونلاين-فتح_في_نافذة_جديدة-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="تجربة المحاكي أونلاين" />
+    <img src="https://img.shields.io/badge/Live_Demo-Try_Online_↗-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" />
   </a>
   <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/stargazers" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/github/stars/atiklamine/educ_Panneau_de_configuration?style=for-the-badge&logo=star&color=EAB308&label=ادعمنا%20بنجمة%20⭐" alt="GitHub Stars" />
+    <img src="https://img.shields.io/github/stars/atiklamine/educ_Panneau_de_configuration?style=for-the-badge&logo=star&color=EAB308&label=Stars" alt="GitHub Stars" />
   </a>
   <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/releases/latest" target="_blank" rel="noopener noreferrer">
-    <img src="https://img.shields.io/badge/الإصدار_النهائي-v2.0_المعتمد-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="الإصدار الحالي" />
+    <img src="https://img.shields.io/badge/Release-v2.0_Final-10B981?style=for-the-badge&logo=checkmarx&logoColor=white" alt="Release" />
   </a>
-  <img src="https://img.shields.io/badge/يعمل_بدون_إنترنت-100%25_Offline-059669?style=for-the-badge&logo=speedtest&logoColor=white" alt="بدون إنترنت" />
-  <img src="https://img.shields.io/badge/نظام_التشغيل-Windows_7_|_8_|_10_|_11-0284C7?style=for-the-badge&logo=windows&logoColor=white" alt="Windows Compatibility" />
+  <a href="https://github.com/atiklamine/educ_Panneau_de_configuration" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Offline-100%25_Standalone-059669?style=for-the-badge&logo=speedtest&logoColor=white" alt="Offline" />
+  </a>
+  <a href="https://github.com/atiklamine/educ_Panneau_de_configuration" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Platform-Windows_7_|_8_|_10_|_11-0284C7?style=for-the-badge&logo=windows&logoColor=white" alt="Platform" />
+  </a>
 </p>
 
----
-
-### 🚀 **جرب البرنامج الآن مباشرة بنقرة واحدة:**
-### 👉 <a href="https://atiklamine.github.io/educ_Panneau_de_configuration/" target="_blank" rel="noopener noreferrer">اضغط هنا لفتح المحاكي وتجربته فوراً في نافذة جديدة دون مغادرة GitHub ↗</a>
+| 🌐 التجربة المباشرة أونلاين | 💻 النسخة المحمولة للمخبر (EXE) | 📄 نسخة الويب الكاملة (HTML) | ⭐ دعم وتطوير المشروع |
+| :---: | :---: | :---: | :---: |
+| <a href="https://atiklamine.github.io/educ_Panneau_de_configuration/" target="_blank" rel="noopener noreferrer">**🚀 فتح المحاكي في المتصفح ↗**</a><br><sub>(يفتح في نافذة جديدة دون مغادرة GitHub)</sub> | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/raw/main/dist/Win11_Simulator_1AS.exe" target="_blank" rel="noopener noreferrer">**📥 تحميل Win11_Simulator_1AS.exe**</a><br><sub>(بحجم 22MB • بدون إنترنت وبدون تثبيت)</sub> | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/raw/main/dist/Win11_Simulator_1AS.html" target="_blank" rel="noopener noreferrer">**📥 تحميل Win11_Simulator_1AS.html**</a><br><sub>(ملف واحد شامل للـ USB والمتصفح)</sub> | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/stargazers" target="_blank" rel="noopener noreferrer">**⭐ اضغط لوضع نجمة للمشروع**</a><br><sub>(مساهمة رمزية لتشجيع واستمرار التطوير)</sub> |
 
 ---
 
@@ -38,14 +41,14 @@
 
 ---
 
-## ⚡ روابط التحميل السريع والتشغيل
+## ⚡ خيارات التحميل والتشغيل المباشر
 
-| طريقة الاستخدام | الوصف | رابط الوصول والتحميل |
+| طريقة الاستخدام | الوصف الفني | رابط الوصول والتحميل المباشر |
 | :--- | :--- | :---: |
-| 🌐 **التشغيل المباشر عبر المتصفح** | تجربة المحاكي فوراً عبر الويب دون الحاجة لأي تحميل | <a href="https://atiklamine.github.io/educ_Panneau_de_configuration/" target="_blank" rel="noopener noreferrer">**🔗 تشغيل أونلاين (نافذة جديدة)**</a> |
+| 🌐 **التشغيل المباشر عبر المتصفح** | تجربة المحاكي فوراً عبر الويب دون الحاجة لأي تحميل | <a href="https://atiklamine.github.io/educ_Panneau_de_configuration/" target="_blank" rel="noopener noreferrer">**🔗 تشغيل أونلاين في نافذة جديدة ↗**</a> |
 | 💻 **النسخة المحمولة للمخبر (`exe`)** | تطبيق مكتبي مستقل ومحمول **(22 MB)** يعمل على كافة إصدارات Windows دون إنترنت ولا تثبيت | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/raw/main/dist/Win11_Simulator_1AS.exe" target="_blank" rel="noopener noreferrer">**📥 تحميل Win11_Simulator_1AS.exe**</a> |
 | 📄 **نسخة الويب المستقلة (`html`)** | ملف ويب شامل واحد مدمج فيه كافة الخطوط والأيقونات، يشتغل من مفتاح USB في أي متصفح | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration/raw/main/dist/Win11_Simulator_1AS.html" target="_blank" rel="noopener noreferrer">**📥 تحميل Win11_Simulator_1AS.html**</a> |
-| 📂 **المستودع الرئيسي على GitHub** | الكود المصدري الرسمي وأحدث التحديثات في الفرع الرئيسي | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration" target="_blank" rel="noopener noreferrer">**⭐ زيارة مستودع المشروع (main)**</a> |
+| 📂 **المستودع الرئيسي على GitHub** | الكود المصدري الرسمي وأحدث التحديثات في الفرع الرئيسي | <a href="https://github.com/atiklamine/educ_Panneau_de_configuration" target="_blank" rel="noopener noreferrer">**⭐ صفحة المستودع الرسمية (main)**</a> |
 
 ---
 
